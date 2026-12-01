@@ -1,26 +1,35 @@
-# Propuesta de diseño – 24-11-2026
+# Propuesta de diseño – 01-12-2026
 
 Propuesta semanal pendiente de aprobación. No modifica el sitio publicado (`index.html` de la raíz). Para verla en el teléfono: https://jvergara2018-design.github.io/repositorio-cgr/propuesta/
 
-**Incluye también las propuestas del 03-11, 10-11 y 17-11-2026**, que aún no se publican (filtros plegables, toques de 44 px, mensaje de error con «Reintentar», búsqueda sin tildes, ficha en una columna en el teléfono, enlaces en «Cómo ubicarlo», foco y teclado, vista previa sin «FICHA:», relacionados tocables con «← Volver», buscador más arriba en el teléfono). Si apruebas, se publican las cuatro semanas juntas.
+**Incluye también las propuestas del 03-11, 10-11, 17-11 y 24-11-2026**, que aún no se publican. Si apruebas, se publican las cinco semanas juntas.
 
 ## Cambios nuevos de esta semana
+
+1. **El gesto «Atrás» del iPhone cierra la ficha en vez de sacarte del sitio.** Hoy, si abres una ficha y deslizas desde el borde izquierdo (o tocas «Atrás» en Safari), sales del repositorio y pierdes la búsqueda. Ahora ese gesto solo cierra la ficha y vuelves a la lista donde estabas, igual que con «Cerrar». Solo en la versión pública; en claude.ai no cambia nada.
+2. **Cada ficha tiene su propio enlace para compartir.** En la ficha aparece «Compartir enlace a esta ficha». En el iPhone abre el menú de compartir (WhatsApp, correo, Notas…); en el computador copia el enlace. Quien lo abre llega directo a esa ficha (por ejemplo `…/repositorio-cgr/#doc=cs-19429-2026`). Si el documento ya no está, el sitio lo avisa en vez de quedar en blanco. Solo en la versión pública.
+3. **Cuando una búsqueda no encuentra nada, el sitio te dice por qué y te ofrece salidas.** Hoy solo dice «Ningún documento cumple los filtros elegidos». Ahora muestra lo que buscaste, propone buscar con cada palabra por separado indicando cuántos resultados da cada una (por ejemplo, «karin destitucion transparencia» → 0, pero «karin (29)», «destitucion (75)», «transparencia (9)», que se tocan para buscar), avisa si los filtros son los que dejan la lista vacía («Sin filtros hay 4 documentos con esa búsqueda») y trae los botones «Borrar búsqueda» y «Quitar filtros». «Quitar filtros» ahora conserva lo que escribiste en el buscador.
+4. **Tarjetas de la lista más legibles en el teléfono.** El número o rol, la vista previa, la etapa y el efecto (Reitera criterio, Complementa…) pasan de 14-15 px a 16 px, y las etiquetas de tipo y prioridad de 13,6 a 14,4 px. Para que las tarjetas no crezcan, la línea «Categoría» se corta en una sola línea con «…» (la lista completa sigue en la ficha). Resultado: todo el texto de las tarjetas queda en 16 px y aun así la lista es un poco más corta que antes. En el computador se ve igual.
+
+No se tocaron colores base, tipografía, la estructura general, los dos modos de datos (REST público y conector de claude.ai), Mi seguimiento ni la pestaña Abogado (beta). Se probó con datos reales del 01-12-2026 (228 documentos y 14 boletines: respaldo del 29-11 más lo nuevo obtenido con el conector de Supabase) en 390×844 y 1280×900, modo claro y oscuro (el sitio no tiene modo oscuro propio y se ve igual), listado, ficha, «Atrás» con ficha abierta (también tras pestañas, Esc y fichas relacionadas con «← Volver»), compartir y abrir por enlace (incluido un enlace roto), estados vacíos con y sin filtros, boletines, plazos y modo claude.ai simulado (sin «Compartir» ni cambios en el historial, Mi seguimiento guardado, consulta al abogado), sin errores de JavaScript. El código no usa sintaxis nueva (compatible con Safari antiguo) y los botones nuevos son simples, sin contenido complejo.
+
+## Capturas
+
+Antes (teléfono: tarjetas con texto de 14-15 px y categoría en 3 líneas; búsqueda sin resultados que solo dice «Ningún documento cumple los filtros»; ficha sin enlace para compartir): ![antes](antes-movil.png)
+
+Después (teléfono: tarjetas en 16 px; búsqueda vacía con palabras sugeridas y «Borrar búsqueda»; botón «Compartir enlace a esta ficha»): ![después](despues-movil.png)
+
+Después (escritorio: búsqueda vacía por culpa de un filtro, con aviso y salidas; ficha con «Compartir»): ![después escritorio](despues-escritorio.png)
+
+## Cambios de semanas anteriores incluidos
+
+### Semana del 24-11-2026 (incluida)
 
 1. **Los subtítulos de los boletines ya no aparecen como viñetas.** En «Lo más importante» y «Qué revisar en tus sumarios», líneas como «CONTRALORÍA GENERAL DE LA REPÚBLICA», «PODER JUDICIAL» o «LÍNEA BASE 2016-2025» se mostraban como un punto más de la lista, mezcladas con los fallos y dictámenes. Ahora se ven como subtítulos pequeños en gris, y debajo quedan agrupados los puntos de cada fuente. Se nota de inmediato qué viene de la Contraloría y qué de los tribunales.
 2. **Boletines anteriores plegados.** Hoy la pestaña Boletines muestra los 10 boletines anteriores completos: en un iPhone son unos **25.400 px de alto** (más de 30 pantallas). Ahora cada boletín anterior muestra fecha, título y resumen, y un botón «Ver detalle y los N documentos» que abre lo más importante, qué revisar y los documentos (con «Ocultar detalle» para cerrarlo). La página baja a unos **9.600 px**. El último boletín sigue completo, como antes.
 3. **La lista de documentos se muestra por tandas de 40.** Con 201 documentos, la lista dibujaba todas las tarjetas de una vez: casi **69.000 px** de alto en el teléfono, lo que hace lento el desplazamiento y obliga a recorrer mucho para llegar al pie. Ahora se muestran los 40 primeros y al final un botón «Mostrar 40 más (quedan 161)». Al buscar o cambiar un filtro se vuelve a la primera tanda, el contador «X de 201» sigue indicando el total encontrado y «Copiar tabla (CSV)» sigue copiando **todos** los resultados, no solo los visibles. Con teclado, al pulsar el botón el foco pasa al primer documento nuevo.
 
 No se tocaron colores base, tipografía, la estructura general, los dos modos de datos (REST público y conector de claude.ai), Mi seguimiento ni la pestaña Abogado (beta). Se probó con datos reales del 24-11-2026 (201 documentos y 11 boletines, obtenidos con el conector de Supabase) en 390×844 y 1280×900, modo claro y oscuro (el sitio no tiene modo oscuro propio y se ve igual), listado, «Mostrar más», búsqueda, ficha, boletines (abrir y cerrar detalle, abrir una ficha desde un boletín anterior, «Ver los documentos de este boletín»), plazos y modo claude.ai simulado (Mi seguimiento guardado, consulta al abogado), sin errores de JavaScript. El código no usa sintaxis nueva (compatible con Safari antiguo) y el botón de detalle es un botón simple, sin contenido complejo.
-
-## Capturas
-
-Antes (teléfono: subtítulos como viñetas; boletines anteriores completos; la lista sigue con los 201 documentos): ![antes](antes-movil.png)
-
-Después (teléfono: subtítulos en gris; boletines anteriores plegados con «Ver detalle»; botón «Mostrar 40 más»): ![después](despues-movil.png)
-
-Después (escritorio: boletines anteriores, uno abierto con su detalle): ![después escritorio](despues-escritorio.png)
-
-## Cambios de semanas anteriores incluidos
 
 ### Semana del 17-11-2026 (incluida)
 
@@ -41,4 +50,4 @@ No se tocaron colores base, tipografía, la estructura general, los dos modos de
 5. **Mejor uso con teclado y lector de pantalla.** El recuadro que marca dónde está el foco ahora es azul oscuro sobre fondo claro (antes era celeste pálido y casi no se veía sobre blanco); en el encabezado se mantiene claro. Con la ficha abierta, la tecla Tab recorre solo la ficha (antes se escapaba a la página de atrás), y las pestañas Repositorio/Boletines/Plazos se pueden cambiar con las flechas ← →.
 
 ## Observación para más adelante
-Sigue sin modo oscuro (se lee bien en modo claro). Cuando el repositorio pase de unos 300 documentos conviene la «Carga liviana del listado» de MEJORAS-FUTURAS (traer solo lo necesario para la lista). La fila «162 documentos · Actualizar» podría compactarse aún más en el teléfono. Conviene que la carga de datos registre en `dictamenes_relacionados` los identificadores de los documentos del repositorio (como ya hace en algunos), para que más referencias se vuelvan tocables.
+Sigue sin modo oscuro (se lee bien en modo claro). Con 228 documentos ya conviene pensar en la «Carga liviana del listado» de MEJORAS-FUTURAS antes de los 300. La fila «228 documentos · Actualizar · Copiar tabla (CSV)» ocupa dos líneas en el teléfono y podría compactarse. Cinco semanas de propuestas acumuladas sin publicar: si alguna parte no convence, se puede publicar el resto y descartar solo esa.

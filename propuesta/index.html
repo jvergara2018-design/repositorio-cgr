@@ -105,6 +105,13 @@ main.contenedor{padding-top:24px;padding-bottom:60px}
 .doc .seg{margin-left:auto;font-size:.82rem;font-weight:600;color:var(--azul)}
 .vacio{padding:36px 20px;text-align:center;color:var(--gris)}
 .mas-docs{display:block;width:100%;margin-top:2px;font-size:1rem}
+.vacio .sin-q{margin:0 0 6px;color:var(--texto);font-weight:600;overflow-wrap:anywhere}
+.vacio .pistas{margin:6px 0 0;font-size:1rem}
+.vacio .acciones-vacio{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.vacio .acciones-vacio.sug{margin-top:8px}
+.vacio .sugerida{background:var(--azul-claro);color:var(--azul);border:0;border-radius:999px;padding:6px 16px;min-height:44px;font-size:1rem;font-weight:600;cursor:pointer}
+.vacio .sugerida span{font-weight:400}
+.compartir-msg{font-size:.95rem;color:var(--verde);margin-left:8px}
 
 /* Ficha */
 .velo{position:fixed;inset:0;background:rgba(19,42,79,.45);z-index:20}
@@ -208,8 +215,10 @@ footer{color:var(--gris);font-size:.85rem;border-top:1px solid var(--borde);padd
   .filtros:not(.abierto) > div:not(.f-buscar){display:none!important}
   .mas-filtros{display:block;grid-column:1/-1;width:100%;text-align:center}
   .mas-filtros[aria-expanded=true]{background:var(--azul-claro);border-color:#C9DAF0}
-  .etiqueta,.prio{font-size:.85rem}
-  .doc .etapa-linea,.doc .efecto,.doc .seg{font-size:.9rem}
+  .etiqueta,.prio{font-size:.9rem}
+  /* Tarjetas: texto de 16 px en el teléfono; la línea de categoría se corta en una línea (completa en la ficha) */
+  .doc .num,.doc p.res,.doc .etapa-linea,.doc .efecto,.doc .seg{font-size:1rem}
+  .doc .etapa-linea.cat{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .etapas p{font-size:.9rem}
   .tabla-plazos,.tabla-plazos tbody{display:block}
   .tabla-plazos caption{display:block;padding:14px 14px 6px}
@@ -332,6 +341,10 @@ var mcp = null, sampleFn = null, rows = [], bols = [], notas = {}, edicionSel = 
 var turnos = [], ctlAbogado = null, errorCarga = false;
 var TANDA = 40, tope = TANDA; /* la lista muestra los documentos por tandas de 40 */
 var pilaFichas = [], fichaActual = null, volviendo = false; /* navegación entre fichas relacionadas */
+/* Solo en la versión pública (GitHub Pages): el gesto o botón «Atrás» del teléfono cierra la ficha, y cada ficha tiene enlace propio (#doc=…) */
+var PUBLICO = !(window.claude && typeof window.claude.use === "function");
+var fichaEnHist = false, ignorarPop = false;
+var enlacePendiente = PUBLICO && /^#doc=/.test(location.hash) ? decodeURIComponent(location.hash.slice(5)) : null;
 function $(s){ return document.querySelector(s); }
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function fecha(d, largo){ if (!d) return ""; return new Date(d + "T12:00:00").toLocaleDateString("es-CL", largo ? {day:"numeric", month:"long", year:"numeric"} : {day:"numeric", month:"short", year:"numeric"}); }
@@ -392,6 +405,11 @@ function cargar(){
   }).then(function(){
     $("#campo-seg").hidden = !mcp;
     render();
+    if (enlacePendiente) {
+      var idEnl = enlacePendiente; enlacePendiente = null;
+      try { history.replaceState(null, "", location.href.split("#")[0] + "#repositorio"); } catch(e){}
+      if (rows.some(function(x){ return x.id === idEnl; })) abrir(idEnl); else aviso("El documento del enlace ya no está en el repositorio o cambió de identificador. Búscalo por su número.");
+    }
   });
 }
 
@@ -468,8 +486,34 @@ function opciones(){
   sm.innerHTML = '<option value="">Todas</option>' + Object.keys(mats).sort(function(a, b){ return a.localeCompare(b, "es"); }).map(function(m){ return '<option value="' + esc(m) + '"' + (m === cm ? " selected" : "") + '>' + esc(m) + ' (' + mats[m] + ')</option>'; }).join("");
 }
 
-function visibles(){
-  var q = norm($("#q").value.trim()), t = $("#f-tipo").value, m = $("#f-materia").value, p = $("#f-prio").value, o = $("#f-origen").value, kc = $("#f-cat").value, ks = $("#f-sub").value, s = mcp ? $("#f-seg").value : "";
+/* ¿El documento contiene todas las palabras buscadas? (sin tildes ni mayúsculas) */
+function coincide(r, q){
+  if (!q) return true;
+  var h = norm([r.numero, r.titulo, r.resumen, r.criterio, r.consecuencias_practicas, r.organo, (r.articulos || []).join(" "), (r.materias || []).join(" "), (r.dictamenes_relacionados || []).join(" "), (r.subcategorias || []).map(nombreSub).join(" ")].join(" "));
+  return q.split(/\s+/).every(function(w){ return h.indexOf(w) >= 0; });
+}
+function filtrosActivos(){
+  return ["#f-cat","#f-sub","#f-materia","#f-tipo","#f-prio","#f-origen"].concat(mcp ? ["#f-seg"] : []).filter(function(s){ return $(s).value; }).length + (etapaSel ? 1 : 0) + (edicionSel ? 1 : 0);
+}
+/* Estado vacío: dice qué se buscó, qué palabra deja sin resultados y ofrece salidas concretas */
+function vacioHtml(){
+  if (!rows.length) return errorCarga ? 'No se pudieron cargar los documentos.<br><br><button class="boton" type="button" data-reintentar>Reintentar</button>' : "Todavía no hay documentos cargados.";
+  var raw = $("#q").value.trim(), q = norm(raw), nf = filtrosActivos(), pistas = [];
+  var h = raw ? '<p class="sin-q">No hay documentos con «' + esc(raw) + '»' + (nf ? " y los filtros elegidos" : "") + '.</p>' : '<p class="sin-q">Ningún documento cumple los filtros elegidos.</p>';
+  if (raw && nf) { var todo = rows.filter(function(r){ return coincide(r, q); }).length; if (todo) pistas.push('<p class="pistas">Sin filtros hay ' + todo + (todo === 1 ? " documento" : " documentos") + ' con esa búsqueda.</p>'); }
+  var ws = q.split(/\s+/).filter(Boolean);
+  if (ws.length > 1) {
+    var crudas = raw.split(/\s+/).filter(Boolean), sug = [];
+    ws.forEach(function(w, i){ var n = visibles(w).length; if (n) sug.push('<button type="button" class="sugerida" data-buscar="' + esc(crudas[i] || w) + '" aria-label="Buscar solo ' + esc(crudas[i] || w) + ' (' + n + ')">' + esc(crudas[i] || w) + ' <span>(' + n + ')</span></button>'); });
+    if (sug.length) pistas.push('<p class="pistas">Prueba con una sola palabra:</p><div class="acciones-vacio sug">' + sug.join("") + '</div>');
+  }
+  if (raw && !pistas.length) pistas.push('<p class="pistas">Revisa cómo está escrito o prueba con otra palabra, un número de dictamen o un artículo.</p>');
+  return h + pistas.join("")
+    + '<div class="acciones-vacio">' + (raw ? '<button class="boton-sec" type="button" data-borrar>Borrar búsqueda</button>' : "") + (nf ? '<button class="boton-sec" type="button" data-limpiar>Quitar filtros</button>' : "") + '</div>';
+}
+
+function visibles(qx){
+  var q = norm((qx != null ? qx : $("#q").value).trim()), t = $("#f-tipo").value, m = $("#f-materia").value, p = $("#f-prio").value, o = $("#f-origen").value, kc = $("#f-cat").value, ks = $("#f-sub").value, s = mcp ? $("#f-seg").value : "";
   var ed = null;
   if (edicionSel) { var b = bols.filter(function(x){ return x.fecha === edicionSel; })[0]; ed = b ? (b.dictamen_ids || []) : []; }
   var v = rows.filter(function(r){
@@ -483,12 +527,7 @@ function visibles(){
     if (o === "base" && !r.linea_base) return false;
     if (o === "nuevo" && r.linea_base) return false;
     if (s && ((notas[r.id] && notas[r.id].estado) || "pendiente") !== s) return false;
-    if (q) {
-      var h = [r.numero, r.titulo, r.resumen, r.criterio, r.consecuencias_practicas, r.organo, (r.articulos || []).join(" "), (r.materias || []).join(" "), (r.dictamenes_relacionados || []).join(" "), (r.subcategorias || []).map(nombreSub).join(" ")].join(" ");
-      h = norm(h);
-      if (!q.split(/\s+/).every(function(w){ return h.indexOf(w) >= 0; })) return false;
-    }
-    return true;
+    return coincide(r, q);
   });
   var porFecha = function(a, b){ return ordenFecha(b).localeCompare(ordenFecha(a)); };
   return $("#f-orden").value === "prioridad" ? v.sort(function(a, b){ return (prioPeso[a.prioridad] - prioPeso[b.prioridad]) || porFecha(a, b); }) : v.sort(porFecha);
@@ -508,10 +547,10 @@ function lista(){
       + '<p class="num"><strong>' + esc(r.numero || "Sin número") + '</strong>' + (f ? " · " + esc(f) : "") + '</p>'
       + '<p class="res">' + esc(extracto(r.resumen)) + '</p>'
       + ((r.etapas || []).length ? '<div class="etapa-linea">Etapa: ' + esc(r.etapas.join(", ")) + '</div>' : "")
-      + ((r.subcategorias || []).length ? '<div class="etapa-linea">Categoría: ' + esc(r.subcategorias.map(nombreSub).join(" · ")) + '</div>' : "")
+      + ((r.subcategorias || []).length ? '<div class="etapa-linea cat">Categoría: ' + esc(r.subcategorias.map(nombreSub).join(" · ")) + '</div>' : "")
       + (r.efecto_jurisprudencial ? '<div class="efecto' + (fuertes.indexOf(r.efecto_jurisprudencial) >= 0 ? " fuerte" : "") + '">' + esc(r.efecto_jurisprudencial) + '</div>' : "")
       + '</article>';
-  }).join("") + (v.length > tope ? '<button type="button" class="boton-sec mas-docs" data-mas>Mostrar ' + Math.min(TANDA, v.length - tope) + ' más (quedan ' + (v.length - tope) + ')</button>' : "") : '<div class="panel vacio">' + (rows.length ? 'Ningún documento cumple los filtros elegidos.<br><br><button class="boton-sec" type="button" data-limpiar>Quitar filtros</button>' : errorCarga ? 'No se pudieron cargar los documentos.<br><br><button class="boton" type="button" data-reintentar>Reintentar</button>' : "Todavía no hay documentos cargados.") + '</div>';
+  }).join("") + (v.length > tope ? '<button type="button" class="boton-sec mas-docs" data-mas>Mostrar ' + Math.min(TANDA, v.length - tope) + ' más (quedan ' + (v.length - tope) + ')</button>' : "") : '<div class="panel vacio">' + vacioHtml() + '</div>';
   contarFiltros();
 }
 /* Al cambiar la búsqueda o un filtro, la lista vuelve a mostrar solo la primera tanda */
@@ -565,7 +604,10 @@ function relacionados(r){
 function fila(t, v){ return v ? '<tr><th scope="row">' + t + '</th><td>' + esc(v) + '</td></tr>' : ""; }
 function abrir(id){
   var r = rows.filter(function(x){ return x.id === id; })[0]; if (!r) return;
-  if ($("#ficha").hidden) { ultimoFoco = document.activeElement; pilaFichas = []; }
+  if ($("#ficha").hidden) {
+    ultimoFoco = document.activeElement; pilaFichas = [];
+    if (PUBLICO && !fichaEnHist) { try { history.pushState({ficha: 1}, ""); fichaEnHist = true; } catch(e){} }
+  }
   else if (fichaActual && fichaActual !== id && !volviendo) pilaFichas.push(fichaActual);
   fichaActual = id; volviendo = false;
   var n = notas[id] || {estado: "pendiente", nota: ""}, uo = safeUrl(r.url_original), uf = safeUrl(r.url_fuente);
@@ -576,6 +618,7 @@ function abrir(id){
     + '<h2 id="ficha-titulo">' + esc(r.titulo) + '</h2>'
     + '<table class="datos">' + fila("Número o rol", r.numero || "Sin número") + fila("Etapa del sumario", (r.etapas || []).join(", ")) + fila("Categoría y subcategoría (Gestor Jurídico)", (r.subcategorias || []).map(function(c){ return capCat(catNombre[catDe(c)] || "") + " › " + nombreSub(c); }).join("; ")) + fila("Origen", r.linea_base ? "Línea base normativa y jurisprudencial" : "Novedad (boletín)") + fila("Órgano", r.organo) + fila("Fecha del documento", fecha(r.fecha_documento, true)) + fila("Publicación", fecha(r.fecha_publicacion, true)) + fila("Ingreso al repositorio", fecha(r.fecha_ingreso, true)) + '</table>'
     + (r.numero_verificado ? "" : '<p class="texto-gris">El número o la fecha exacta aún no se confirma en el documento oficial.</p>')
+    + (PUBLICO ? '<p style="margin:10px 0 0"><button type="button" class="boton-sec" id="compartir">Compartir enlace a esta ficha</button><span class="compartir-msg" id="compartir-msg" aria-live="polite"></span></p>' : "")
     + '</div>'
     + '<div class="panel bloque"><h3>Resumen</h3><p>' + esc(r.resumen) + '</p></div>'
     + (r.criterio ? '<div class="panel bloque"><h3>Criterio jurídico</h3><p>' + esc(r.criterio) + '</p></div>' : "")
@@ -598,7 +641,8 @@ function abrir(id){
   if ($("#volver")) $("#volver").onclick = function(){ volviendo = true; abrir(pilaFichas.pop()); };
   if (mcp) $("#n-guardar").onclick = function(){ guardarNota(id); };
 }
-function cerrar(){
+function cerrar(desdeAtras){
+  if (fichaEnHist) { fichaEnHist = false; if (desdeAtras !== true) { ignorarPop = true; try { history.back(); } catch(e){ ignorarPop = false; } } }
   pilaFichas = []; fichaActual = null;
   $("#ficha").hidden = true; $("#velo").hidden = true; document.body.style.overflow = "";
   if (ultimoFoco && ultimoFoco.focus) ultimoFoco.focus();
@@ -692,6 +736,18 @@ function vista(v){
 }
 document.querySelectorAll(".pestanas button").forEach(function(b){ b.onclick = function(){ var v = b.getAttribute("data-vista"); location.hash = v; vista(v); }; });
 window.addEventListener("hashchange", function(){ vista(location.hash.slice(1)); });
+window.addEventListener("popstate", function(){
+  if (ignorarPop) { ignorarPop = false; return; }
+  if (fichaEnHist && !$("#ficha").hidden) cerrar(true);
+});
+function compartir(){
+  var r = rows.filter(function(x){ return x.id === fichaActual; })[0]; if (!r) return;
+  var url = location.href.split("#")[0] + "#doc=" + encodeURIComponent(r.id), msg = $("#compartir-msg");
+  var listo = function(t){ if (msg) { msg.textContent = t; setTimeout(function(){ if (msg) msg.textContent = ""; }, 2500); } };
+  var copiar = function(){ (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function(){ listo("Enlace copiado."); }, function(){ window.prompt("Copia este enlace:", url); }); };
+  if (navigator.share) navigator.share({title: r.titulo, text: (r.numero ? r.numero + " · " : "") + r.titulo, url: url}).catch(function(e){ if (!e || e.name !== "AbortError") copiar(); });
+  else copiar();
+}
 document.addEventListener("click", function(e){
   var te = e.target.closest("[data-etapa]");
   if (te) { etapaSel = te.getAttribute("data-etapa"); pintarEtapas(); return filtrar(); }
@@ -699,6 +755,9 @@ document.addEventListener("click", function(e){
   var dd = e.target.closest("[data-detalle]");
   if (dd) { var cj = document.getElementById(dd.getAttribute("aria-controls")), ab = cj.hidden; cj.hidden = !ab; dd.setAttribute("aria-expanded", ab ? "true" : "false"); dd.textContent = ab ? "Ocultar detalle" : dd.getAttribute("data-detalle"); return; }
   if (e.target.closest("[data-reintentar]")) return cargar();
+  var bq = e.target.closest("[data-borrar],[data-buscar]");
+  if (bq) { $("#q").value = bq.getAttribute("data-buscar") || ""; filtrar(); return bq.hasAttribute("data-borrar") ? $("#q").focus() : $("#cuenta").scrollIntoView({block: "nearest"}); }
+  if (e.target.closest("#compartir")) return compartir();
   var t = e.target.closest("[data-id],[data-edicion],[data-ir],[data-quitar],[data-limpiar],[data-consultar],[data-sugerencia]"); if (!t) return;
   if (t.hasAttribute("data-consultar")) { cerrar(); $("#ctx").value = t.getAttribute("data-consultar"); nuevaConsulta(); location.hash = "abogado"; vista("abogado"); return $("#pregunta").focus(); }
   if (t.hasAttribute("data-sugerencia")) { $("#pregunta").value = t.getAttribute("data-sugerencia"); return preguntar(); }
@@ -706,7 +765,7 @@ document.addEventListener("click", function(e){
   if (t.hasAttribute("data-edicion")) { edicionSel = t.getAttribute("data-edicion"); location.hash = "repositorio"; vista("repositorio"); filtrar(); return $(".titulo-seccion").scrollIntoView({block: "start"}); }
   if (t.hasAttribute("data-ir")) { var v = t.getAttribute("data-ir"); location.hash = v; return vista(v); }
   if (t.hasAttribute("data-quitar")) { edicionSel = null; return filtrar(); }
-  if (t.hasAttribute("data-limpiar")) { edicionSel = null; etapaSel = ""; pintarEtapas(); ["#q","#f-tipo","#f-materia","#f-prio","#f-origen","#f-seg","#f-cat"].forEach(function(s){ $(s).value = ""; }); opcionesSub(); filtrar(); }
+  if (t.hasAttribute("data-limpiar")) { edicionSel = null; etapaSel = ""; pintarEtapas(); ["#f-sub","#f-tipo","#f-materia","#f-prio","#f-origen","#f-seg","#f-cat"].forEach(function(s){ $(s).value = ""; }); opcionesSub(); filtrar(); }
 });
 document.addEventListener("keydown", function(e){
   if (e.key === "Escape" && !$("#ficha").hidden) cerrar();
