@@ -104,7 +104,13 @@ main.contenedor{padding-top:24px;padding-bottom:60px}
 .doc .efecto.fuerte{color:var(--rojo)}
 .doc .seg{margin-left:auto;font-size:.82rem;font-weight:600;color:var(--azul)}
 .vacio{padding:36px 20px;text-align:center;color:var(--gris)}
-.mas-docs{display:block;width:100%;margin-top:2px;font-size:1rem}
+.paginacion{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px}
+.paginacion .rango{color:var(--gris);font-size:.88rem}
+.paginacion .paginas{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.paginacion .paginas button{min-width:44px;min-height:44px;padding:0 12px}
+.paginacion .paginas button[aria-current=page]{background:var(--azul);border-color:var(--azul);color:#fff}
+.paginacion .paginas button:disabled{opacity:.45;cursor:default}
+.paginacion .puntos{color:var(--gris);padding:0 4px}
 .vacio .sin-q{margin:0 0 6px;color:var(--texto);font-weight:600;overflow-wrap:anywhere}
 .vacio .pistas{margin:6px 0 0;font-size:1rem}
 .vacio .acciones-vacio{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
@@ -204,6 +210,7 @@ footer{color:var(--gris);font-size:.85rem;border-top:1px solid var(--borde);padd
   #v-repositorio > .chips{order:2}
   #v-repositorio > .etapas{order:3}
   #v-repositorio > .lista{order:4}
+  #v-repositorio > .paginacion{order:5}
   .pestanas{gap:0}
   .pestanas button{padding:10px 11px;font-size:.95rem}
   .pestanas button .beta{display:none}
@@ -262,9 +269,11 @@ footer{color:var(--gris);font-size:.85rem;border-top:1px solid var(--borde);padd
       <div><label for="f-origen">Origen</label><select id="f-origen"><option value="">Todos</option><option value="base">Línea base</option><option value="nuevo">Novedades</option></select></div>
       <div id="campo-seg" hidden><label for="f-seg">Mi seguimiento</label><select id="f-seg"><option value="">Todos</option><option value="pendiente">Pendiente</option><option value="leído">Leído</option><option value="aplicado">Aplicado</option><option value="no aplica">No aplica</option></select></div>
       <div id="campo-orden"><label for="f-orden">Ordenar</label><select id="f-orden"><option value="fecha">Más recientes</option><option value="prioridad">Prioridad</option></select></div>
+      <div id="campo-pp"><label for="f-pp">Mostrar</label><select id="f-pp"><option value="25">25 por página</option><option value="50">50 por página</option><option value="75">75 por página</option></select></div>
     </div>
     <div class="chips" id="chips"></div>
     <div class="lista" id="lista"></div>
+    <nav class="paginacion" id="paginacion" aria-label="Páginas de documentos"></nav>
   </section>
 
   <section id="v-boletines" role="tabpanel" aria-labelledby="tab-boletines" hidden><div id="boletin"></div><div id="ediciones"></div></section>
@@ -339,7 +348,7 @@ var ETAPAS = ["Denuncia e inicio","Investigación","Medidas preventivas","Cargos
 var etapaSel = "";
 var mcp = null, sampleFn = null, rows = [], bols = [], notas = {}, edicionSel = null, ultimoFoco = null;
 var turnos = [], ctlAbogado = null, errorCarga = false;
-var TANDA = 40, tope = TANDA; /* la lista muestra los documentos por tandas de 40 */
+var pagina = 1, porPagina = [25, 50, 75].indexOf(load("cgr-por-pagina")) >= 0 ? load("cgr-por-pagina") : 25;
 var pilaFichas = [], fichaActual = null, volviendo = false; /* navegación entre fichas relacionadas */
 /* Solo en la versión pública (GitHub Pages): el gesto o botón «Atrás» del teléfono cierra la ficha, y cada ficha tiene enlace propio (#doc=…) */
 var PUBLICO = !(window.claude && typeof window.claude.use === "function");
@@ -533,12 +542,30 @@ function visibles(qx){
   return $("#f-orden").value === "prioridad" ? v.sort(function(a, b){ return (prioPeso[a.prioridad] - prioPeso[b.prioridad]) || porFecha(a, b); }) : v.sort(porFecha);
 }
 
+function paginacion(total, nPag, desde){
+  var nav = $("#paginacion");
+  if (!total) { nav.innerHTML = ""; return; }
+  var html = '<span class="rango">Mostrando ' + (desde + 1) + '–' + Math.min(desde + porPagina, total) + ' de ' + total + '</span>';
+  if (nPag > 1) {
+    var nums = [], i;
+    for (i = 1; i <= nPag; i++) if (i === 1 || i === nPag || Math.abs(i - pagina) <= 1) nums.push(i);
+    var b = function(n, txt, lbl, dis){ return '<button class="boton-sec" type="button" data-pagina="' + n + '" aria-label="' + lbl + '"' + (dis ? " disabled" : "") + (n === pagina && !txt ? ' aria-current="page"' : "") + '>' + (txt || n) + '</button>'; };
+    var p = '<div class="paginas">' + b(pagina - 1, "‹ Anterior", "Página anterior", pagina === 1);
+    nums.forEach(function(n, k){ if (k && n - nums[k - 1] > 1) p += '<span class="puntos">…</span>'; p += b(n, "", "Página " + n); });
+    html += p + b(pagina + 1, "Siguiente ›", "Página siguiente", pagina === nPag) + '</div>';
+  }
+  nav.innerHTML = html;
+}
 function lista(){
   var v = visibles();
   $("#cuenta").textContent = v.length === rows.length ? rows.length + " en total" : v.length + " de " + rows.length;
   $("#chips").innerHTML = edicionSel ? '<button type="button" data-quitar>Boletín del ' + esc(fecha(edicionSel)) + '  ✕</button>' : "";
   var fuertes = ["Deja sin efecto", "Modifica criterio", "Nuevo criterio"];
-  $("#lista").innerHTML = v.length ? v.slice(0, tope).map(function(r){
+  var total = v.length, nPag = Math.max(1, Math.ceil(total / porPagina));
+  if (pagina > nPag) pagina = nPag; if (pagina < 1) pagina = 1;
+  var desde = (pagina - 1) * porPagina;
+  paginacion(total, nPag, desde);
+  $("#lista").innerHTML = v.length ? v.slice(desde, desde + porPagina).map(function(r){
     var est = mcp ? ((notas[r.id] && notas[r.id].estado) || "pendiente") : "";
     var f = fecha(ordenFecha(r));
     return '<article class="panel doc p-' + esc(r.prioridad) + '" data-id="' + esc(r.id) + '" tabindex="0" role="button" aria-label="Abrir ficha: ' + esc(r.titulo) + '">'
@@ -550,11 +577,11 @@ function lista(){
       + ((r.subcategorias || []).length ? '<div class="etapa-linea cat">Categoría: ' + esc(r.subcategorias.map(nombreSub).join(" · ")) + '</div>' : "")
       + (r.efecto_jurisprudencial ? '<div class="efecto' + (fuertes.indexOf(r.efecto_jurisprudencial) >= 0 ? " fuerte" : "") + '">' + esc(r.efecto_jurisprudencial) + '</div>' : "")
       + '</article>';
-  }).join("") + (v.length > tope ? '<button type="button" class="boton-sec mas-docs" data-mas>Mostrar ' + Math.min(TANDA, v.length - tope) + ' más (quedan ' + (v.length - tope) + ')</button>' : "") : '<div class="panel vacio">' + vacioHtml() + '</div>';
+  }).join("") : '<div class="panel vacio">' + vacioHtml() + '</div>';
   contarFiltros();
 }
-/* Al cambiar la búsqueda o un filtro, la lista vuelve a mostrar solo la primera tanda */
-function filtrar(){ tope = TANDA; lista(); }
+/* Al cambiar la búsqueda o un filtro, la lista vuelve a la primera página */
+function filtrar(){ pagina = 1; lista(); }
 
 function contarFiltros(){
   var n = ["#f-cat","#f-sub","#f-materia","#f-tipo","#f-prio","#f-origen"].concat(mcp ? ["#f-seg"] : []).filter(function(s){ return $(s).value; }).length;
@@ -751,7 +778,8 @@ function compartir(){
 document.addEventListener("click", function(e){
   var te = e.target.closest("[data-etapa]");
   if (te) { etapaSel = te.getAttribute("data-etapa"); pintarEtapas(); return filtrar(); }
-  if (e.target.closest("[data-mas]")) { var antes = tope; tope += TANDA; lista(); var sig = document.querySelectorAll("#lista .doc")[antes]; if (sig) sig.focus({preventScroll: true}); return; }
+  var tp = e.target.closest("[data-pagina]");
+  if (tp) { if (tp.disabled) return; pagina = +tp.getAttribute("data-pagina"); lista(); $(".titulo-seccion").scrollIntoView({block: "start"}); var pri = $("#lista .doc"); if (pri) pri.focus({preventScroll: true}); return; }
   var dd = e.target.closest("[data-detalle]");
   if (dd) { var cj = document.getElementById(dd.getAttribute("aria-controls")), ab = cj.hidden; cj.hidden = !ab; dd.setAttribute("aria-expanded", ab ? "true" : "false"); dd.textContent = ab ? "Ocultar detalle" : dd.getAttribute("data-detalle"); return; }
   if (e.target.closest("[data-reintentar]")) return cargar();
@@ -788,6 +816,8 @@ $("#f-cat").addEventListener("change", function(){ $("#f-sub").value = ""; opcio
 /* El buscador se actualiza solo al escribir: si también lo hiciera al salir del campo (change), la lista se redibujaba justo al tocar un resultado y el toque se perdía */
 $("#q").addEventListener("input", filtrar);
 ["#f-tipo","#f-materia","#f-prio","#f-origen","#f-seg","#f-orden","#f-cat","#f-sub"].forEach(function(s){ $(s).addEventListener("change", filtrar); });
+$("#f-pp").value = String(porPagina);
+$("#f-pp").addEventListener("change", function(){ porPagina = +$("#f-pp").value; store("cgr-por-pagina", porPagina); filtrar(); });
 $("#velo").onclick = cerrar;
 $("#mas-filtros").onclick = function(){ var f = $("#filtros"), a = !f.classList.contains("abierto"); f.classList.toggle("abierto", a); this.setAttribute("aria-expanded", a ? "true" : "false"); };
 $("#recargar").onclick = cargar;
