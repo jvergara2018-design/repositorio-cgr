@@ -65,6 +65,43 @@ main.contenedor{padding-top:24px;padding-bottom:60px}
 .filtros label{display:block;font-size:.8rem;font-weight:600;color:var(--gris);margin-bottom:4px}
 .filtros input,.filtros select{width:100%;height:44px;padding:0 10px;border:1px solid var(--borde);border-radius:6px;background:var(--blanco);font-size:1rem}
 .mas-filtros{display:none}
+.filtros-cab{display:none}
+.enlace-limpiar{background:none;border:0;padding:4px 0;color:var(--azul);font-weight:600;font-size:.86rem;cursor:pointer;text-decoration:underline}
+.barra-orden{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 12px}
+.barra-orden > div{display:flex;align-items:center;gap:6px}
+.barra-orden label{font-size:.86rem;font-weight:600;color:var(--gris)}
+.barra-orden select{height:38px;padding:0 8px;border:1px solid var(--borde);border-radius:6px;background:var(--blanco);font-size:.92rem}
+/* Escritorio: columna lateral con búsqueda, filtros y etapas; resultados a la derecha desde arriba */
+@media (min-width:900px){
+  .contenedor{max-width:1240px}
+  .cabecera .contenedor{display:grid;grid-template-columns:auto 1fr;align-items:end;column-gap:28px;padding-top:16px}
+  .cabecera h1{grid-column:1;font-size:1.4rem;margin-bottom:12px}
+  .cabecera p{grid-column:2;margin:0 0 12px;font-size:.88rem;max-width:none}
+  .cabecera .pestanas{grid-column:1/-1}
+  main.contenedor{padding-top:16px}
+  .barra-estado{justify-content:flex-end;margin-bottom:12px;font-size:.84rem}
+  .barra-estado .boton-sec{min-height:34px;padding:4px 12px}
+  .repo{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}
+  .lateral{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;overscroll-behavior:contain;padding:2px 4px 2px 2px;scrollbar-width:thin}
+  .lateral .filtros{display:block;padding:14px 16px}
+  .lateral .filtros > div{margin-bottom:10px}
+  .lateral .filtros > div:last-child{margin-bottom:0}
+  .lateral .filtros-cab{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+  .lateral .filtros-cab h3{margin:0;font-size:1rem;color:var(--navy)}
+  .lateral .filtros input,.lateral .filtros select{height:40px;font-size:.95rem}
+  .lateral .etapas{padding:14px 12px 10px 16px}
+  .lateral .etapas p{font-size:.84rem}
+  /* Etapas como línea de tiempo vertical del procedimiento */
+  .lateral .etapas-lista{flex-direction:column;flex-wrap:nowrap;gap:2px;position:relative}
+  .lateral .etapas-lista button{display:flex;align-items:center;width:100%;min-height:36px;padding:5px 8px;background:transparent;border:1px solid transparent;white-space:normal;position:relative}
+  .lateral .etapas-lista button:hover:not(:disabled){background:var(--fondo)}
+  .lateral .etapas-lista button .n{position:relative;z-index:1;flex:0 0 auto}
+  .lateral .etapas-lista button .c{margin-left:auto;padding-left:8px}
+  .lateral .etapas-lista button + button .n::before{content:"";position:absolute;left:50%;bottom:100%;width:2px;height:22px;margin-left:-1px;background:var(--borde);z-index:-1}
+  .lateral .etapas-lista button:nth-child(2) .n::before{display:none}
+  .lateral .etapas-lista button[aria-pressed=true]{background:var(--azul);border-color:var(--azul)}
+  .titulo-seccion{margin-bottom:8px;align-items:center}
+}
 .etiqueta.base{background:#E8F1EA;color:#25633A}
 .enlace-estado{font-size:.85rem;margin:0 0 8px;color:var(--gris,#5b6575)}
 .enlace-estado.oficial_directo{color:#25633A;font-weight:600}
@@ -264,13 +301,16 @@ footer{color:var(--gris);font-size:.85rem;border-top:1px solid var(--borde);padd
   main.contenedor{padding-top:16px}
   .barra-estado{margin-bottom:12px}
   #v-repositorio{display:flex;flex-direction:column}
-  #v-repositorio > .titulo-seccion{order:0}
-  #v-repositorio > .filtros{order:1}
-  #v-repositorio > .chips{order:2}
-  #v-repositorio > .etapas{order:4}
-  #v-repositorio > .lista{order:5}
-  #v-repositorio > .paginacion{order:6}
-  #v-repositorio > .resumen{order:3}
+  .repo,.lateral,.resultados{display:contents}
+  #v-repositorio .titulo-seccion{order:0}
+  #v-repositorio .filtros{order:1}
+  #v-repositorio .chips{order:2}
+  #v-repositorio .resumen{order:3}
+  #v-repositorio .etapas{order:4}
+  #v-repositorio .barra-orden{order:5}
+  #v-repositorio .lista{order:6}
+  #v-repositorio .paginacion{order:7}
+  .barra-orden select{height:44px;font-size:1rem}
   .pestanas{gap:0}
   .pestanas button{padding:10px 11px;font-size:.95rem}
   .pestanas button .beta{display:none}
@@ -328,25 +368,31 @@ footer{color:var(--gris);font-size:.85rem;border-top:1px solid var(--borde);padd
   <div class="barra-estado"><span id="estado">Cargando…</span><button class="boton-sec" id="recargar" type="button">Actualizar</button><button class="boton-sec" id="copiar" type="button">Copiar tabla (CSV)</button></div>
 
   <section id="v-repositorio" role="tabpanel" aria-labelledby="tab-repositorio">
-    <div class="titulo-seccion"><h2>Documentos</h2><div class="derecha"><span id="cuenta" aria-live="polite"></span><div class="vista-sel" role="group" aria-label="Cómo mostrar la lista"><button type="button" data-modo="tarjetas" aria-pressed="true">Tarjetas</button><button type="button" data-modo="compacta" aria-pressed="false">Lista compacta</button></div></div></div>
-    <div class="panel etapas"><h3>Etapas del sumario</h3><p>Toca una etapa para ver los criterios que se aplican en ese momento del procedimiento.</p><div class="etapas-lista" id="etapas" role="group" aria-label="Filtrar por etapa"></div></div>
-    <div class="filtros panel" id="filtros">
-      <div class="f-buscar"><label for="q">Buscar</label><input id="q" type="search" placeholder="Número, artículo o palabra" autocomplete="off"></div>
-      <button type="button" class="boton-sec mas-filtros" id="mas-filtros" aria-expanded="false" aria-controls="filtros">Más filtros</button>
-      <div><label for="f-cat">Categoría (Gestor)</label><select id="f-cat"><option value="">Todas</option></select></div>
-      <div><label for="f-sub">Subcategoría</label><select id="f-sub" disabled><option value="">Elige una categoría</option></select></div>
-      <div><label for="f-materia">Materia</label><select id="f-materia"><option value="">Todas</option></select></div>
-      <div><label for="f-tipo">Tipo</label><select id="f-tipo"><option value="">Todos</option></select></div>
-      <div><label for="f-prio">Prioridad</label><select id="f-prio"><option value="">Todas</option><option value="alta">Alta</option><option value="media">Media</option><option value="baja">Baja</option></select></div>
-      <div><label for="f-origen">Origen</label><select id="f-origen"><option value="">Todos</option><option value="base">Línea base</option><option value="nuevo">Novedades</option></select></div>
-      <div id="campo-seg" hidden><label for="f-seg">Mi seguimiento</label><select id="f-seg"><option value="">Todos</option><option value="pendiente">Pendiente</option><option value="leído">Leído</option><option value="aplicado">Aplicado</option><option value="no aplica">No aplica</option></select></div>
-      <div id="campo-orden"><label for="f-orden">Ordenar</label><select id="f-orden"><option value="fecha">Más recientes</option><option value="prioridad">Prioridad</option></select></div>
-      <div id="campo-pp"><label for="f-pp">Mostrar</label><select id="f-pp"><option value="25">25 por página</option><option value="50">50 por página</option><option value="75">75 por página</option></select></div>
+    <div class="repo">
+      <aside class="lateral" aria-label="Búsqueda y filtros">
+      <div class="filtros panel" id="filtros">
+        <div class="filtros-cab"><h3>Buscar y filtrar</h3><button type="button" class="enlace-limpiar" data-limpiar hidden>Quitar filtros</button></div>
+        <div class="f-buscar"><label for="q">Buscar</label><input id="q" type="search" placeholder="Número, artículo o palabra" autocomplete="off"></div>
+        <button type="button" class="boton-sec mas-filtros" id="mas-filtros" aria-expanded="false" aria-controls="filtros">Más filtros</button>
+        <div><label for="f-cat">Categoría (Gestor)</label><select id="f-cat"><option value="">Todas</option></select></div>
+        <div><label for="f-sub">Subcategoría</label><select id="f-sub" disabled><option value="">Elige una categoría</option></select></div>
+        <div><label for="f-materia">Materia</label><select id="f-materia"><option value="">Todas</option></select></div>
+        <div><label for="f-tipo">Tipo</label><select id="f-tipo"><option value="">Todos</option></select></div>
+        <div><label for="f-prio">Prioridad</label><select id="f-prio"><option value="">Todas</option><option value="alta">Alta</option><option value="media">Media</option><option value="baja">Baja</option></select></div>
+        <div><label for="f-origen">Origen</label><select id="f-origen"><option value="">Todos</option><option value="base">Línea base</option><option value="nuevo">Novedades</option></select></div>
+        <div id="campo-seg" hidden><label for="f-seg">Mi seguimiento</label><select id="f-seg"><option value="">Todos</option><option value="pendiente">Pendiente</option><option value="leído">Leído</option><option value="aplicado">Aplicado</option><option value="no aplica">No aplica</option></select></div>
+      </div>
+      <div class="panel etapas"><h3>Etapas del sumario</h3><p>Toca una etapa para ver los criterios que se aplican en ese momento del procedimiento.</p><div class="etapas-lista" id="etapas" role="group" aria-label="Filtrar por etapa"></div></div>
+      </aside>
+      <div class="resultados">
+      <div class="titulo-seccion"><h2>Documentos</h2><div class="derecha"><span id="cuenta" aria-live="polite"></span><div class="vista-sel" role="group" aria-label="Cómo mostrar la lista"><button type="button" data-modo="tarjetas" aria-pressed="true">Tarjetas</button><button type="button" data-modo="compacta" aria-pressed="false">Lista compacta</button></div></div></div>
+      <div class="barra-orden"><div id="campo-orden"><label for="f-orden">Ordenar</label><select id="f-orden"><option value="fecha">Más recientes</option><option value="prioridad">Prioridad</option></select></div><div id="campo-pp"><label for="f-pp">Mostrar</label><select id="f-pp"><option value="25">25 por página</option><option value="50">50 por página</option><option value="75">75 por página</option></select></div></div>
+      <div class="chips" id="chips"></div>
+      <div class="panel resumen" id="resumen" aria-label="Resumen de los documentos encontrados"></div>
+      <div class="lista" id="lista"></div>
+      <nav class="paginacion" id="paginacion" aria-label="Páginas de documentos"></nav>
+      </div>
     </div>
-    <div class="chips" id="chips"></div>
-    <div class="panel resumen" id="resumen" aria-label="Resumen de los documentos encontrados"></div>
-    <div class="lista" id="lista"></div>
-    <nav class="paginacion" id="paginacion" aria-label="Páginas de documentos"></nav>
   </section>
 
   <section id="v-boletines" role="tabpanel" aria-labelledby="tab-boletines" hidden><div id="boletin"></div><div id="ediciones"></div></section>
@@ -709,6 +755,7 @@ function resumen(v){
 function filtrar(){ pagina = 1; lista(); }
 
 function contarFiltros(){
+  var bl = $(".enlace-limpiar"); if (bl) bl.hidden = !filtrosActivos();
   var n = ["#f-cat","#f-sub","#f-materia","#f-tipo","#f-prio","#f-origen"].concat(mcp ? ["#f-seg"] : []).filter(function(s){ return $(s).value; }).length;
   $("#mas-filtros").textContent = (n ? "Más filtros (" + n + (n === 1 ? " activo)" : " activos)") : "Más filtros");
 }

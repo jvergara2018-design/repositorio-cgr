@@ -6,6 +6,14 @@ Propuesta pendiente de aprobación. No modifica el sitio publicado (`index.html`
 
 ## Cambios
 
+0. **Nueva distribución en el computador (el pedido principal).** Hoy, antes del primer documento hay que pasar por el encabezado, la barra de estado, tres filas de etapas y nueve filtros: el primero aparece a unos 1.400 px. Ahora:
+   - **Columna lateral a la izquierda** («Buscar y filtrar») con el buscador, los filtros uno bajo otro y las **etapas del sumario como línea de tiempo vertical** del 1 al 10, con su cantidad a la derecha. La columna queda fija al bajar por la lista.
+   - **«Quitar filtros»** aparece en la columna solo cuando hay algún filtro activo.
+   - **Resultados a la derecha desde arriba**, con «Ordenar» y «Mostrar» en la cabecera de la lista, junto a «Tarjetas | Lista compacta».
+   - **Encabezado y barra de estado más delgados**, y página algo más ancha (1.240 px) para aprovechar las pantallas grandes.
+   - Resultado: el primer documento aparece a **456 px** del borde superior, visible al abrir la página.
+   - En el teléfono se mantiene el orden ya aprobado (buscador arriba, «Más filtros», etapas deslizables); solo «Ordenar» y «Mostrar» pasan a quedar justo sobre la lista.
+
 1. **Panel «Resumen» sobre la lista.** Cuatro cifras a la vista: documentos encontrados, cuántos son de prioridad alta, cuántos cambian el criterio (nuevo, modifica o deja sin efecto) y cuántos ingresaron en los últimos 7 días. Con «Ver 3 gráficos» se abren barras por tipo de documento, por efecto jurisprudencial y por año del documento. Todo se recalcula con la búsqueda y los filtros. **Tocar una barra filtra la lista** (por ejemplo, «Nuevo criterio» deja solo esos 26 documentos, con una etiqueta «Efecto: Nuevo criterio ✕» para quitarlo). Los gráficos quedan plegados por defecto y el sitio recuerda si los dejaste abiertos.
 2. **Vista «Lista compacta».** Junto al contador hay un selector «Tarjetas | Lista compacta». La lista compacta muestra una fila por documento (título, prioridad, número, fecha, tipo y efecto), sin vista previa. 25 documentos ocupan unos 1.900 px en vez de 6.100 px, y sirve para recorrer muchos de un vistazo. El sitio recuerda la vista elegida.
 3. **Tarjetas más fáciles de leer.** El efecto (Reitera criterio, Nuevo criterio…) pasa a la fila de etiquetas superior; los que cambian el criterio van con borde rojo. Las etapas se muestran como pastillas numeradas, con los mismos números del panel «Etapas del sumario».
