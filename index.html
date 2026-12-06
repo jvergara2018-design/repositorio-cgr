@@ -97,6 +97,13 @@ main.contenedor{padding-top:24px;padding-bottom:60px}
 .doc .efecto{margin-top:8px;font-size:.85rem;font-weight:600;color:var(--azul)}
 .doc .efecto.fuerte{color:var(--rojo)}
 .doc .seg{margin-left:auto;font-size:.82rem;font-weight:600;color:var(--azul)}
+.paginacion{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px}
+.paginacion .rango{color:var(--gris);font-size:.88rem}
+.paginacion .paginas{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.paginacion .paginas button{min-width:36px;height:36px;padding:0 10px}
+.paginacion .paginas button[aria-current=page]{background:var(--azul);border-color:var(--azul);color:#fff}
+.paginacion .paginas button:disabled{opacity:.45;cursor:default}
+.paginacion .puntos{color:var(--gris);padding:0 4px}
 .vacio{padding:36px 20px;text-align:center;color:var(--gris)}
 
 /* Ficha */
@@ -218,9 +225,11 @@ footer{color:var(--gris);font-size:.85rem;border-top:1px solid var(--borde);padd
       <div><label for="f-origen">Origen</label><select id="f-origen"><option value="">Todos</option><option value="base">Línea base</option><option value="nuevo">Novedades</option></select></div>
       <div id="campo-seg" hidden><label for="f-seg">Mi seguimiento</label><select id="f-seg"><option value="">Todos</option><option value="pendiente">Pendiente</option><option value="leído">Leído</option><option value="aplicado">Aplicado</option><option value="no aplica">No aplica</option></select></div>
       <div id="campo-orden"><label for="f-orden">Ordenar</label><select id="f-orden"><option value="fecha">Más recientes</option><option value="prioridad">Prioridad</option></select></div>
+      <div id="campo-pp"><label for="f-pp">Mostrar</label><select id="f-pp"><option value="25">25 por página</option><option value="50">50 por página</option><option value="75">75 por página</option></select></div>
     </div>
     <div class="chips" id="chips"></div>
     <div class="lista" id="lista"></div>
+    <nav class="paginacion" id="paginacion" aria-label="Páginas de documentos"></nav>
   </section>
 
   <section id="v-boletines" hidden><div id="boletin"></div><div id="ediciones"></div></section>
@@ -293,6 +302,7 @@ var PROJECT = "jlgjaohzmnaxgarjaiog";
 
 var ETAPAS = ["Denuncia e inicio","Investigación","Medidas preventivas","Cargos","Descargos y prueba","Vista fiscal","Resolución y sanción","Recursos","Reclamo ante la CGR","Toma de razón y ejecución","Transversal"];
 var etapaSel = "";
+var pagina = 1, porPagina = [25, 50, 75].indexOf(load("cgr-por-pagina")) >= 0 ? load("cgr-por-pagina") : 25;
 var mcp = null, sampleFn = null, rows = [], bols = [], notas = {}, edicionSel = null, ultimoFoco = null;
 var turnos = [], ctlAbogado = null;
 function $(s){ return document.querySelector(s); }
@@ -441,12 +451,32 @@ function visibles(){
   return $("#f-orden").value === "prioridad" ? v.sort(function(a, b){ return (prioPeso[a.prioridad] - prioPeso[b.prioridad]) || porFecha(a, b); }) : v.sort(porFecha);
 }
 
+function paginacion(total, nPag, desde){
+  var nav = $("#paginacion");
+  if (!total) { nav.innerHTML = ""; return; }
+  var html = '<span class="rango">Mostrando ' + (desde + 1) + '–' + Math.min(desde + porPagina, total) + ' de ' + total + '</span>';
+  if (nPag > 1) {
+    var nums = [], i;
+    for (i = 1; i <= nPag; i++) if (i === 1 || i === nPag || Math.abs(i - pagina) <= 1) nums.push(i);
+    var b = function(n, txt, lbl, dis){ return '<button class="boton-sec" type="button" data-pagina="' + n + '" aria-label="' + lbl + '"' + (dis ? " disabled" : "") + (n === pagina && !txt ? ' aria-current="page"' : "") + '>' + (txt || n) + '</button>'; };
+    var p = '<div class="paginas">' + b(pagina - 1, "‹ Anterior", "Página anterior", pagina === 1);
+    nums.forEach(function(n, k){ if (k && n - nums[k - 1] > 1) p += '<span class="puntos">…</span>'; p += b(n, "", "Página " + n); });
+    html += p + b(pagina + 1, "Siguiente ›", "Página siguiente", pagina === nPag) + '</div>';
+  }
+  nav.innerHTML = html;
+}
+function filtrar(){ pagina = 1; lista(); }
+
 function lista(){
   var v = visibles();
   $("#cuenta").textContent = v.length === rows.length ? rows.length + " en total" : v.length + " de " + rows.length;
   $("#chips").innerHTML = edicionSel ? '<button type="button" data-quitar>Boletín del ' + esc(fecha(edicionSel)) + '  ✕</button>' : "";
   var fuertes = ["Deja sin efecto", "Modifica criterio", "Nuevo criterio"];
-  $("#lista").innerHTML = v.length ? v.map(function(r){
+  var total = v.length, nPag = Math.max(1, Math.ceil(total / porPagina));
+  if (pagina > nPag) pagina = nPag; if (pagina < 1) pagina = 1;
+  var desde = (pagina - 1) * porPagina;
+  paginacion(total, nPag, desde);
+  $("#lista").innerHTML = v.length ? v.slice(desde, desde + porPagina).map(function(r){
     var est = mcp ? ((notas[r.id] && notas[r.id].estado) || "pendiente") : "";
     var f = fecha(ordenFecha(r));
     return '<article class="panel doc p-' + esc(r.prioridad) + '" data-id="' + esc(r.id) + '" tabindex="0" role="button" aria-label="Abrir ficha: ' + esc(r.titulo) + '">'
@@ -606,22 +636,26 @@ document.querySelectorAll(".pestanas button").forEach(function(b){ b.onclick = f
 window.addEventListener("hashchange", function(){ vista(location.hash.slice(1)); });
 document.addEventListener("click", function(e){
   var te = e.target.closest("[data-etapa]");
-  if (te) { etapaSel = te.getAttribute("data-etapa"); pintarEtapas(); return lista(); }
+  if (te) { etapaSel = te.getAttribute("data-etapa"); pintarEtapas(); return filtrar(); }
+  var tp = e.target.closest("[data-pagina]");
+  if (tp) { if (tp.disabled) return; pagina = +tp.getAttribute("data-pagina"); lista(); return $(".titulo-seccion").scrollIntoView({block: "start"}); }
   var t = e.target.closest("[data-id],[data-edicion],[data-ir],[data-quitar],[data-limpiar],[data-consultar],[data-sugerencia]"); if (!t) return;
   if (t.hasAttribute("data-consultar")) { cerrar(); $("#ctx").value = t.getAttribute("data-consultar"); nuevaConsulta(); location.hash = "abogado"; vista("abogado"); return $("#pregunta").focus(); }
   if (t.hasAttribute("data-sugerencia")) { $("#pregunta").value = t.getAttribute("data-sugerencia"); return preguntar(); }
   if (t.hasAttribute("data-id")) return abrir(t.getAttribute("data-id"));
-  if (t.hasAttribute("data-edicion")) { edicionSel = t.getAttribute("data-edicion"); location.hash = "repositorio"; vista("repositorio"); lista(); return $(".titulo-seccion").scrollIntoView({block: "start"}); }
+  if (t.hasAttribute("data-edicion")) { edicionSel = t.getAttribute("data-edicion"); location.hash = "repositorio"; vista("repositorio"); filtrar(); return $(".titulo-seccion").scrollIntoView({block: "start"}); }
   if (t.hasAttribute("data-ir")) { var v = t.getAttribute("data-ir"); location.hash = v; return vista(v); }
-  if (t.hasAttribute("data-quitar")) { edicionSel = null; return lista(); }
-  if (t.hasAttribute("data-limpiar")) { edicionSel = null; etapaSel = ""; pintarEtapas(); ["#q","#f-tipo","#f-materia","#f-prio","#f-origen","#f-seg","#f-cat"].forEach(function(s){ $(s).value = ""; }); opcionesSub(); lista(); }
+  if (t.hasAttribute("data-quitar")) { edicionSel = null; return filtrar(); }
+  if (t.hasAttribute("data-limpiar")) { edicionSel = null; etapaSel = ""; pintarEtapas(); ["#q","#f-tipo","#f-materia","#f-prio","#f-origen","#f-seg","#f-cat"].forEach(function(s){ $(s).value = ""; }); opcionesSub(); filtrar(); }
 });
 document.addEventListener("keydown", function(e){
   if (e.key === "Escape" && !$("#ficha").hidden) cerrar();
   if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("doc")) { e.preventDefault(); abrir(e.target.getAttribute("data-id")); }
 });
 $("#f-cat").addEventListener("change", function(){ $("#f-sub").value = ""; opcionesSub(); });
-["#q","#f-tipo","#f-materia","#f-prio","#f-origen","#f-seg","#f-orden","#f-cat","#f-sub"].forEach(function(s){ $(s).addEventListener("input", lista); $(s).addEventListener("change", lista); });
+["#q","#f-tipo","#f-materia","#f-prio","#f-origen","#f-seg","#f-orden","#f-cat","#f-sub"].forEach(function(s){ $(s).addEventListener("input", filtrar); $(s).addEventListener("change", filtrar); });
+$("#f-pp").value = String(porPagina);
+$("#f-pp").addEventListener("change", function(){ porPagina = +$("#f-pp").value; store("cgr-por-pagina", porPagina); filtrar(); });
 $("#velo").onclick = cerrar;
 $("#recargar").onclick = cargar;
 $("#copiar").onclick = function(){
