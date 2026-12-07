@@ -360,8 +360,11 @@ main.contenedor{padding-top:24px;padding-bottom:60px}
 .bol-docs .linea-meta{display:block;font-size:.78rem;color:#687991}
 .bol-docs .doc h4{margin:3px 0 0;font-size:.93rem;line-height:1.35;color:var(--navy)}
 /* ---------- Plazos: calculadora + tablas ---------- */
-.calc{padding:18px 18px 14px;margin-bottom:16px;border-top:4px solid var(--azul)}
-.calc h2{margin:0 0 4px;font-size:1.2rem;color:var(--navy)}
+.calc{padding:18px 18px 14px;margin-bottom:12px}
+.panel-tit{margin:0 0 10px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#687991}
+.calc-res-p{padding:18px}
+.res-cols{display:grid;grid-template-columns:1fr;gap:18px}
+.res-cal .cal-meses{margin-top:0}
 .calc-intro{margin:0 0 6px;color:var(--gris);font-size:.9rem}
 .calc label{display:block;font-size:.8rem;font-weight:600;color:var(--gris);margin:12px 0 4px}
 .calc input[type=date],.calc input[type=number],.calc select,.calc textarea{width:100%;min-height:44px;padding:0 10px;border:1px solid var(--borde);border-radius:7px;background:var(--blanco);font-size:1rem;color:var(--texto)}
@@ -371,7 +374,6 @@ main.contenedor{padding-top:24px;padding-bottom:60px}
 .calc-fila{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .calc label.check{display:flex;gap:8px;align-items:flex-start;font-weight:400;color:var(--texto);font-size:.9rem;margin-top:12px;cursor:pointer}
 .calc label.check input{width:20px;height:20px;margin:1px 0 0;flex:0 0 auto}
-.calc-res-p{padding:18px}
 .calc-res{margin:0}
 .lnk{background:none;border:0;padding:0;color:var(--azul);text-decoration:underline;cursor:pointer;font:inherit}
 .vence-l{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#687991}
@@ -419,11 +421,14 @@ main.contenedor{padding-top:24px;padding-bottom:60px}
   #bol-q{height:42px;font-size:.95rem}
   .bol-visor{flex:1 1 0;min-width:0;overflow:auto;border:1px solid #DBE2EC;border-radius:10px;background:var(--blanco)}
   .bol-visor .boletin{margin:0;border:0;border-radius:0;padding:22px 28px}
-  .calc-grid{display:grid;grid-template-columns:420px minmax(0,1fr);gap:20px;align-items:start}
-  .calc{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;margin:0}
-  .calc-res-p{padding:22px 26px}
-  .calc-res-p .vence-f{font-size:1.8rem}
-  .calc-res-p .cal td{height:36px;font-size:.9rem}
+  .calc-grid{display:grid;grid-template-columns:minmax(360px,1fr) minmax(0,2fr);gap:10px;align-items:stretch}
+  .calc,.calc-res-p{margin:0;padding:18px 22px;border:1px solid #DBE2EC;border-radius:10px;overflow:auto}
+  .calc-res-p .res-cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+  .calc-res-p .vence-f{font-size:1.75rem}
+  .calc-res-p .res-cal .cal-meses{grid-template-columns:1fr;gap:18px}
+  .calc-res-p .cal{border-spacing:4px}
+  .calc-res-p .cal td{height:42px;font-size:.95rem}
+  .calc-res-p .cal caption{font-size:.95rem;padding-bottom:6px}
 }
 
 /* Abogado (beta) */
@@ -639,9 +644,9 @@ footer{color:var(--gris);font-size:.85rem;border-top:1px solid var(--borde);padd
   </section>
 
   <section id="v-calculadora" class="calculadora" role="tabpanel" aria-labelledby="tab-calculadora" hidden>
-    <div class="calc-grid">
+    <div class="calc-grid" id="calc-grid">
     <div class="panel calc" id="calc">
-      <h2>Calculadora de plazos</h2>
+      <h2 class="panel-tit">Calculadora de plazos</h2>
       <p class="calc-intro">Indica cuándo se notificó y el plazo: te digo el día en que vence, cuántos días quedan y qué días no se cuentan.</p>
       <label for="c-tramite">Trámite</label><select id="c-tramite"></select>
       <p class="calc-norma" id="c-norma"></p>
@@ -657,7 +662,7 @@ footer{color:var(--gris);font-size:.85rem;border-top:1px solid var(--borde);padd
         <textarea id="c-extra" rows="3" placeholder="2026-12-24"></textarea>
       </details>
     </div>
-      <div class="panel calc-res-p"><h2 class="sr">Resultado</h2><div class="calc-res" id="c-res" aria-live="polite"></div></div>
+      <div class="panel calc-res-p"><h2 class="panel-tit">Resultado</h2><div class="calc-res" id="c-res" aria-live="polite"></div></div>
     </div>
   </section>
 </main>
@@ -1104,13 +1109,16 @@ function calcular(){
     if (k === hoyK) c.push("hoy"); return c.join(" "); };
   var nombreT = $("#c-tramite").value !== "" ? TRAMITES[+$("#c-tramite").value].nombre : "Plazo de " + n + " " + $("#c-unidad").selectedOptions[0].textContent.toLowerCase();
   ultimoCalc = {fin: fin, nombre: nombreT, notif: notif, texto: nombreT + ": notificado el " + fLarga(notif) + "; vence el " + fLarga(fin) + "."};
-  res.innerHTML = '<div class="vence-l">Vence el</div><div class="vence-f">' + esc(fLarga(fin)) + '</div>' + est
+  res.innerHTML = '<div class="res-cols"><div class="res-info">'
+    + '<div class="vence-l">Vence el</div><div class="vence-f">' + esc(fLarga(fin)) + '</div>' + est
     + '<ol class="calc-pasos">' + pasos.map(function(t){ return "<li>" + esc(t) + "</li>"; }).join("") + '</ol>'
+    + '<div class="calc-acc"><button type="button" class="boton-sec" id="c-copiar">Copiar resultado</button>' + (PUBLICO ? '<button type="button" class="boton-sec" id="c-ics">Agregar al calendario</button>' : "") + '<span class="calc-msg" id="c-msg" aria-live="polite"></span></div>'
+    + '<p class="cal-nota">Resultado referencial: confirma el cómputo con la norma y la jurisprudencia aplicables a tu caso.</p>'
+    + '</div><div class="res-cal">'
     + '<div class="cal-meses">' + meses.map(function(a){ return calMes(a[0], a[1], marca); }).join("") + '</div>'
     + (corte ? '<p class="cal-nota">Se muestran los dos últimos meses del plazo.</p>' : "")
     + '<div class="cal-ley"><span><i class="l-ini"></i>Notificación</span><span><i class="l-cont"></i>Días que se cuentan</span><span><i class="l-inh"></i>Fin de semana</span><span><i class="l-fer"></i>Feriado</span><span><i class="l-fin"></i>Vencimiento</span><span><u>Hoy</u> subrayado</span></div>'
-    + '<div class="calc-acc"><button type="button" class="boton-sec" id="c-copiar">Copiar resultado</button>' + (PUBLICO ? '<button type="button" class="boton-sec" id="c-ics">Agregar al calendario</button>' : "") + '<span class="calc-msg" id="c-msg" aria-live="polite"></span></div>'
-    + '<p class="cal-nota">Resultado referencial: confirma el cómputo con la norma y la jurisprudencia aplicables a tu caso.</p>';
+    + '</div></div>';
 }
 function ayudaCalc(){
   var r84 = rows.filter(function(r){ return /084495N16/.test(r.numero || ""); })[0], y = new Date().getFullYear(), fs = feriadosAnio(y);
