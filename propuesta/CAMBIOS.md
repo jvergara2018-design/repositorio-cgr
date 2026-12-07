@@ -1,41 +1,28 @@
-# Propuesta de diseño – 06-12-2026: mejor visualización de la información
+# Propuesta de diseño – 06-12-2026: Boletines, Plazos y calculadora de plazos
 
-Propuesta pendiente de aprobación. No modifica el sitio publicado (`index.html` de la raíz). Para verla en el teléfono: https://jvergara2018-design.github.io/repositorio-cgr/propuesta/
+Pendiente de aprobación. No modifica el sitio publicado. Para verla: https://jvergara2018-design.github.io/repositorio-cgr/propuesta/
 
-(Las propuestas del 03-11 al 01-12 ya se publicaron el 06-12-2026.)
+## Boletines
+- **Computador:** lista de los boletines a la izquierda (fecha, título y cantidad de documentos) con buscador, y el boletín elegido a la derecha, en el mismo estilo del Repositorio.
+- **Visor del boletín:** resumen y viñetas justificados, «Lo más importante» y «Qué revisar en tus sumarios» en dos columnas, **«‹ Anterior / Siguiente ›»** para recorrer los boletines y los **documentos del boletín como tarjetas** (tipo, número, fecha y título, con color de prioridad). Al tocar uno se abre su ficha (en el computador, en el visor del Repositorio). Se mantiene «Ver estos N documentos en el repositorio».
+- **Teléfono:** buscador y selector «Elegir boletín» arriba, y el mismo visor debajo (ya no hay una página de miles de píxeles con todos los boletines).
 
-## Cambios
+## Plazos
+- **Calculadora de plazos** (a la izquierda y fija en el computador; arriba en el teléfono):
+  - Elegir el trámite (los 21 plazos de las tablas, agrupados) o un plazo personalizado; fecha de notificación; plazo en **días hábiles, días corridos, meses o años**.
+  - **Carta certificada:** si se marca, la fecha es la del despacho y se suma 3 días hábiles para la notificación.
+  - Resultado: **fecha de vencimiento**, **estado** («Quedan N días hábiles», «Vence hoy», «Vencido hace N días», con color e ícono), los pasos del cómputo y qué días no se contaron (fines de semana y feriados con su nombre).
+  - **Calendario** del período: notificación, días que se cuentan, fines de semana, feriados, vencimiento y hoy.
+  - **Copiar resultado** y **Agregar al calendario** (archivo .ics con aviso el día anterior; en el iPhone se agrega al Calendario).
+  - Días hábiles = lunes a viernes sin feriados (art. 145 del Estatuto; dictamen 84.495/2016, enlazado a su ficha; Ley 19.880 art. 25). Feriados chilenos calculados con sus reglas de traslado (San Pedro y San Pablo, 12 de octubre, Iglesias Evangélicas, 17 o 20 de septiembre, 2 de enero, Semana Santa, Pueblos Indígenas). Se pueden agregar feriados regionales o interferiados, que el navegador recuerda.
+  - Verificado a mano: 5 días hábiles desde el 04-12-2026 → lunes 14-12-2026 (salta el 8 de diciembre); 10 hábiles desde el 15-09-2026 → 30-09-2026; 1 mes desde el 31-01-2026 → 02-03-2026; carta despachada el 04-12-2026 + 5 hábiles → 17-12-2026; 4 años desde el 08-12-2022 → 09-12-2026.
+- **Tablas:** buscador de trámites y botón **«Calcular»** en cada fila, que carga ese plazo en la calculadora y marca la fila.
 
-**Nuevo (pedido del usuario): diseño de tres paneles según `repositorio_juridico.html`.** En el computador (pantallas de 1.000 px o más):
-- **Panel izquierdo:** «Etapas del procedimiento» como lista con cantidades, y «Filtros adicionales» (categoría, subcategoría, materia, tipo, prioridad, origen) con «Limpiar filtros».
-- **Panel central:** «Resultados de búsqueda» con el buscador, el orden (más recientes, prioridad, **más antiguos**, **título A–Z**), documentos por página y resultados en formato compacto (tipo · número · fecha, título, prioridad · efecto · materias). El seleccionado queda destacado en celeste.
-- **Panel derecho: visor documental.** La ficha completa se muestra al lado, sin tapar la lista; al cambiar la búsqueda se muestra el primer resultado. «← Volver» sigue funcionando entre fichas relacionadas.
-- **Paneles redimensionables** arrastrando los divisores (o con las flechas del teclado); el sitio recuerda los anchos.
-- **Barra superior:** Repositorio / **☆ Favoritos** (se guardan en este navegador), **Resumen** (muestra las cifras y gráficos en el visor; tocar una barra filtra), **Exportar CSV** (descarga un archivo con separador «;» que Excel abre directo, protegido contra fórmulas) y Actualizar.
-- No se incluyó «Importar JSON» del diseño de referencia: el sitio lee los datos de Supabase y una importación local no los cambiaría. Los documentos de demostración se reemplazaron por los 253 reales.
-- **En el teléfono** se mantiene el flujo aprobado (lista, ficha a pantalla completa, «Atrás» la cierra), ahora con favoritos y «Exportar CSV».
-
-Cambios anteriores de esta misma propuesta (siguen incluidos):
-
-0. **Nueva distribución en el computador (el pedido principal).** Hoy, antes del primer documento hay que pasar por el encabezado, la barra de estado, tres filas de etapas y nueve filtros: el primero aparece a unos 1.400 px. Ahora:
-   - **Columna lateral a la izquierda** («Buscar y filtrar») con el buscador, los filtros uno bajo otro y las **etapas del sumario como línea de tiempo vertical** del 1 al 10, con su cantidad a la derecha. La columna queda fija al bajar por la lista.
-   - **«Quitar filtros»** aparece en la columna solo cuando hay algún filtro activo.
-   - **Resultados a la derecha desde arriba**, con «Ordenar» y «Mostrar» en la cabecera de la lista, junto a «Tarjetas | Lista compacta».
-   - **Encabezado y barra de estado más delgados**, y página algo más ancha (1.240 px) para aprovechar las pantallas grandes.
-   - Resultado: el primer documento aparece a **456 px** del borde superior, visible al abrir la página.
-   - En el teléfono se mantiene el orden ya aprobado (buscador arriba, «Más filtros», etapas deslizables); solo «Ordenar» y «Mostrar» pasan a quedar justo sobre la lista.
-
-1. **Panel «Resumen» sobre la lista.** Cuatro cifras a la vista: documentos encontrados, cuántos son de prioridad alta, cuántos cambian el criterio (nuevo, modifica o deja sin efecto) y cuántos ingresaron en los últimos 7 días. Con «Ver 3 gráficos» se abren barras por tipo de documento, por efecto jurisprudencial y por año del documento. Todo se recalcula con la búsqueda y los filtros. **Tocar una barra filtra la lista** (por ejemplo, «Nuevo criterio» deja solo esos 26 documentos, con una etiqueta «Efecto: Nuevo criterio ✕» para quitarlo). Los gráficos quedan plegados por defecto y el sitio recuerda si los dejaste abiertos.
-2. **Vista «Lista compacta».** Junto al contador hay un selector «Tarjetas | Lista compacta». La lista compacta muestra una fila por documento (título, prioridad, número, fecha, tipo y efecto), sin vista previa. 25 documentos ocupan unos 1.900 px en vez de 6.100 px, y sirve para recorrer muchos de un vistazo. El sitio recuerda la vista elegida.
-3. **Tarjetas más fáciles de leer.** El efecto (Reitera criterio, Nuevo criterio…) pasa a la fila de etiquetas superior; los que cambian el criterio van con borde rojo. Las etapas se muestran como pastillas numeradas, con los mismos números del panel «Etapas del sumario».
-4. **Ficha: dónde se aplica en el sumario.** Bajo el título, una franja con las 10 etapas del procedimiento marca en azul las que corresponden al documento (por ejemplo, 9 y 10). Reemplaza la fila «Etapa del sumario» de la tabla. El «Criterio jurídico» queda destacado con una franja azul.
-
-No se tocaron colores base, tipografía, los dos modos de datos (REST público y conector de claude.ai), Mi seguimiento ni la pestaña Abogado (beta). Los gráficos usan un solo color (el azul de acciones) con el número visible en cada barra, así que no dependen del color. Se probó con datos reales del 06-12-2026 (253 documentos) en tamaño de teléfono y de computador: filtros desde los gráficos, quitar filtros, búsqueda sin resultados, vista compacta y ficha, sin errores de JavaScript. El código no usa sintaxis nueva (compatible con Safari antiguo) y las barras tocables no son `<button>` con contenido complejo.
+Resultado de la calculadora: referencial; la nota lo indica en pantalla.
 
 ## Capturas
+Boletines (computador): ![boletines](despues-escritorio.png)
 
-Antes (teléfono): ![antes](antes-movil.png)
+Plazos y calculadora (computador): ![plazos](despues-plazos.png)
 
-Después (teléfono, con los gráficos abiertos): ![después](despues-movil.png)
-
-Después (escritorio): ![después escritorio](despues-escritorio.png)
+Calculadora (teléfono): ![teléfono](despues-movil.png)
