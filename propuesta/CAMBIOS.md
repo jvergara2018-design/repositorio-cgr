@@ -6,6 +6,17 @@ Propuesta pendiente de aprobación. No modifica el sitio publicado (`index.html`
 
 ## Cambios
 
+**Nuevo (pedido del usuario): diseño de tres paneles según `repositorio_juridico.html`.** En el computador (pantallas de 1.000 px o más):
+- **Panel izquierdo:** «Etapas del procedimiento» como lista con cantidades, y «Filtros adicionales» (categoría, subcategoría, materia, tipo, prioridad, origen) con «Limpiar filtros».
+- **Panel central:** «Resultados de búsqueda» con el buscador, el orden (más recientes, prioridad, **más antiguos**, **título A–Z**), documentos por página y resultados en formato compacto (tipo · número · fecha, título, prioridad · efecto · materias). El seleccionado queda destacado en celeste.
+- **Panel derecho: visor documental.** La ficha completa se muestra al lado, sin tapar la lista; al cambiar la búsqueda se muestra el primer resultado. «← Volver» sigue funcionando entre fichas relacionadas.
+- **Paneles redimensionables** arrastrando los divisores (o con las flechas del teclado); el sitio recuerda los anchos.
+- **Barra superior:** Repositorio / **☆ Favoritos** (se guardan en este navegador), **Resumen** (muestra las cifras y gráficos en el visor; tocar una barra filtra), **Exportar CSV** (descarga un archivo con separador «;» que Excel abre directo, protegido contra fórmulas) y Actualizar.
+- No se incluyó «Importar JSON» del diseño de referencia: el sitio lee los datos de Supabase y una importación local no los cambiaría. Los documentos de demostración se reemplazaron por los 253 reales.
+- **En el teléfono** se mantiene el flujo aprobado (lista, ficha a pantalla completa, «Atrás» la cierra), ahora con favoritos y «Exportar CSV».
+
+Cambios anteriores de esta misma propuesta (siguen incluidos):
+
 0. **Nueva distribución en el computador (el pedido principal).** Hoy, antes del primer documento hay que pasar por el encabezado, la barra de estado, tres filas de etapas y nueve filtros: el primero aparece a unos 1.400 px. Ahora:
    - **Columna lateral a la izquierda** («Buscar y filtrar») con el buscador, los filtros uno bajo otro y las **etapas del sumario como línea de tiempo vertical** del 1 al 10, con su cantidad a la derecha. La columna queda fija al bajar por la lista.
    - **«Quitar filtros»** aparece en la columna solo cuando hay algún filtro activo.
@@ -28,5 +39,3 @@ Antes (teléfono): ![antes](antes-movil.png)
 Después (teléfono, con los gráficos abiertos): ![después](despues-movil.png)
 
 Después (escritorio): ![después escritorio](despues-escritorio.png)
-
-Después (ficha con la franja de etapas): ![ficha](despues-ficha.png)
