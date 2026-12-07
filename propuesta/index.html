@@ -295,6 +295,9 @@ main.contenedor{padding-top:24px;padding-bottom:60px}
 .bloque{padding:16px 18px;margin-top:12px}
 .bloque h3{margin:0 0 8px;font-size:1.02rem;color:var(--navy)}
 .bloque p{margin:0;white-space:pre-line;overflow-wrap:anywhere}
+/* Visor documental: párrafos justificados, con separación en sílabas para evitar espacios grandes */
+.ficha .bloque p{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+.ficha .bloque p.como-ubicar,.ficha .bloque p.enlace-estado,.ficha .bloque p.proc-txt{text-align:left;-webkit-hyphens:manual;hyphens:manual}
 .relacionados{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .relacionados button{background:var(--azul-claro);border:0;border-radius:6px;padding:6px 12px;min-height:44px;font-size:.92rem;font-weight:600;color:var(--azul);cursor:pointer;text-align:left}
 .relacionados button:hover{text-decoration:underline}
