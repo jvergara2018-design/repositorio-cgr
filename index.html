@@ -374,7 +374,6 @@ main.contenedor{padding-top:24px;padding-bottom:60px}
 .calc-res-p{padding:18px}
 .calc-res{margin:0}
 .lnk{background:none;border:0;padding:0;color:var(--azul);text-decoration:underline;cursor:pointer;font:inherit}
-.plazos-intro{margin:0 0 12px;color:var(--gris);font-size:.92rem}
 .vence-l{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#687991}
 .vence-f{font-size:1.45rem;font-weight:700;line-height:1.25;color:var(--navy);margin:2px 0 8px}
 .vence-f::first-letter{text-transform:uppercase}
@@ -597,7 +596,6 @@ footer{color:var(--gris);font-size:.85rem;border-top:1px solid var(--borde);padd
 
   <section id="v-plazos" class="plazos" role="tabpanel" aria-labelledby="tab-plazos" hidden>
     <div class="plazos-tablas">
-    <p class="plazos-intro">Plazos del procedimiento disciplinario (Ley 18.834). Para calcular un vencimiento, toca «Calcular» en el trámite o abre la pestaña <button type="button" class="lnk" data-ir="calculadora">Calculadora</button>.</p>
     <div class="p-buscar"><label for="p-q">Buscar trámite</label><input id="p-q" type="search" placeholder="Descargos, prueba, reclamo, prescripción…" autocomplete="off"></div>
     <div class="panel"><table class="tabla-plazos"><caption>Investigación sumaria</caption>
       <thead><tr><th>Trámite</th><th>Plazo</th><th>Norma</th></tr></thead><tbody>
@@ -644,7 +642,7 @@ footer{color:var(--gris);font-size:.85rem;border-top:1px solid var(--borde);padd
     <div class="calc-grid">
     <div class="panel calc" id="calc">
       <h2>Calculadora de plazos</h2>
-      <p class="calc-intro">Indica cuándo se notificó y el plazo: te digo el día en que vence, cuántos días quedan y qué días no se cuentan. Los plazos de referencia están en la pestaña <button type="button" class="lnk" data-ir="plazos">Plazos</button>.</p>
+      <p class="calc-intro">Indica cuándo se notificó y el plazo: te digo el día en que vence, cuántos días quedan y qué días no se cuentan.</p>
       <label for="c-tramite">Trámite</label><select id="c-tramite"></select>
       <p class="calc-norma" id="c-norma"></p>
       <label for="c-fecha" id="c-fecha-l">Fecha de notificación o de inicio</label><input type="date" id="c-fecha">

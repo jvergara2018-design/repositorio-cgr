@@ -35,3 +35,4 @@ Registro de decisiones para las revisiones semanales del diseño. Cada revisión
 - 2026-12-06 (sexta): a pedido del usuario (grabación de pantalla), Boletines con lista + visor y Plazos con calculadora de plazos (hábiles/corridos/meses/años, carta certificada, feriados chilenos, calendario, .ics) y botón «Calcular» por trámite. Pendiente de aprobación.
 - 2026-12-06: **publicados** a pedido del usuario Boletines (lista + visor) y Plazos con calculadora de plazos.
 - 2026-12-06: a pedido del usuario, la calculadora pasa a su propia pestaña «Calculadora» (formulario a la izquierda, resultado y calendario a la derecha) y «Plazos» queda solo con las tablas; «Calcular» en cada trámite abre la Calculadora con ese plazo. Publicado.
+- 2026-12-06: el usuario considera redundantes las líneas que remiten de Plazos a Calculadora (y viceversa): las pestañas ya están a la vista. Se quitaron. No volver a agregar textos que solo indiquen dónde está otra pestaña.
