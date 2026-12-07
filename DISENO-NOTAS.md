@@ -34,3 +34,4 @@ Registro de decisiones para las revisiones semanales del diseño. Cada revisión
 - 2026-12-06: a pedido del usuario, texto justificado (con separación en sílabas) en los párrafos del visor documental / ficha, en computador y teléfono. Publicado.
 - 2026-12-06 (sexta): a pedido del usuario (grabación de pantalla), Boletines con lista + visor y Plazos con calculadora de plazos (hábiles/corridos/meses/años, carta certificada, feriados chilenos, calendario, .ics) y botón «Calcular» por trámite. Pendiente de aprobación.
 - 2026-12-06: **publicados** a pedido del usuario Boletines (lista + visor) y Plazos con calculadora de plazos.
+- 2026-12-06: a pedido del usuario, la calculadora pasa a su propia pestaña «Calculadora» (formulario a la izquierda, resultado y calendario a la derecha) y «Plazos» queda solo con las tablas; «Calcular» en cada trámite abre la Calculadora con ese plazo. Publicado.

@@ -371,7 +371,10 @@ main.contenedor{padding-top:24px;padding-bottom:60px}
 .calc-fila{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .calc label.check{display:flex;gap:8px;align-items:flex-start;font-weight:400;color:var(--texto);font-size:.9rem;margin-top:12px;cursor:pointer}
 .calc label.check input{width:20px;height:20px;margin:1px 0 0;flex:0 0 auto}
-.calc-res{margin-top:16px;border-top:1px solid var(--borde);padding-top:14px}
+.calc-res-p{padding:18px}
+.calc-res{margin:0}
+.lnk{background:none;border:0;padding:0;color:var(--azul);text-decoration:underline;cursor:pointer;font:inherit}
+.plazos-intro{margin:0 0 12px;color:var(--gris);font-size:.92rem}
 .vence-l{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#687991}
 .vence-f{font-size:1.45rem;font-weight:700;line-height:1.25;color:var(--navy);margin:2px 0 8px}
 .vence-f::first-letter{text-transform:uppercase}
@@ -417,8 +420,11 @@ main.contenedor{padding-top:24px;padding-bottom:60px}
   #bol-q{height:42px;font-size:.95rem}
   .bol-visor{flex:1 1 0;min-width:0;overflow:auto;border:1px solid #DBE2EC;border-radius:10px;background:var(--blanco)}
   .bol-visor .boletin{margin:0;border:0;border-radius:0;padding:22px 28px}
-  .plazos-grid{display:grid;grid-template-columns:420px minmax(0,1fr);gap:20px;align-items:start}
+  .calc-grid{display:grid;grid-template-columns:420px minmax(0,1fr);gap:20px;align-items:start}
   .calc{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;margin:0}
+  .calc-res-p{padding:22px 26px}
+  .calc-res-p .vence-f{font-size:1.8rem}
+  .calc-res-p .cal td{height:36px;font-size:.9rem}
 }
 
 /* Abogado (beta) */
@@ -472,7 +478,8 @@ footer{color:var(--gris);font-size:.85rem;border-top:1px solid var(--borde);padd
   .cabecera h1{margin-bottom:10px}
   main.contenedor{padding-top:16px}
   .barra-estado{margin-bottom:12px}
-  .pestanas{gap:0}
+  .pestanas{gap:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .pestanas button{flex:0 0 auto}
   .pestanas button{padding:10px 11px;font-size:.95rem}
   .pestanas button .beta{display:none}
   .boletin{padding:18px}
@@ -519,6 +526,7 @@ footer{color:var(--gris);font-size:.85rem;border-top:1px solid var(--borde);padd
       <button type="button" role="tab" id="tab-repositorio" aria-controls="v-repositorio" data-vista="repositorio" aria-selected="true">Repositorio</button>
       <button type="button" role="tab" id="tab-boletines" aria-controls="v-boletines" data-vista="boletines" aria-selected="false">Boletines</button>
       <button type="button" role="tab" id="tab-plazos" aria-controls="v-plazos" data-vista="plazos" aria-selected="false">Plazos</button>
+      <button type="button" role="tab" id="tab-calculadora" aria-controls="v-calculadora" data-vista="calculadora" aria-selected="false">Calculadora</button>
       <button type="button" role="tab" data-vista="abogado" aria-controls="v-abogado" aria-selected="false" id="tab-abogado" hidden>Abogado<span class="beta">beta</span></button>
     </nav>
   </div>
@@ -588,26 +596,8 @@ footer{color:var(--gris);font-size:.85rem;border-top:1px solid var(--borde);padd
   </section>
 
   <section id="v-plazos" class="plazos" role="tabpanel" aria-labelledby="tab-plazos" hidden>
-    <div class="plazos-grid">
-    <div class="panel calc" id="calc">
-      <h2>Calculadora de plazos</h2>
-      <p class="calc-intro">Indica cuándo se notificó y el plazo: te digo el día en que vence, cuántos días quedan y qué días no se cuentan.</p>
-      <label for="c-tramite">Trámite</label><select id="c-tramite"></select>
-      <p class="calc-norma" id="c-norma"></p>
-      <label for="c-fecha" id="c-fecha-l">Fecha de notificación o de inicio</label><input type="date" id="c-fecha">
-      <div class="calc-fila">
-        <div><label for="c-n">Plazo</label><input type="number" id="c-n" min="1" max="999" inputmode="numeric" value="5"></div>
-        <div><label for="c-unidad">Unidad</label><select id="c-unidad"><option value="habiles">Días hábiles</option><option value="corridos">Días corridos</option><option value="meses">Meses</option><option value="anios">Años</option></select></div>
-      </div>
-      <label class="check"><input type="checkbox" id="c-carta"> <span>Notificado por <strong>carta certificada</strong>: la fecha indicada es la del despacho (se entiende notificado 3 días hábiles después)</span></label>
-      <label class="check" id="c-prorroga-l"><input type="checkbox" id="c-prorroga" checked> <span>Si vence en día inhábil, pasa al día hábil siguiente</span></label>
-      <div class="calc-res" id="c-res" aria-live="polite"></div>
-      <details class="calc-ayuda" id="c-ayuda"><summary>Cómo se calcula y días inhábiles</summary><div id="c-ayuda-txt"></div>
-        <label for="c-extra">Días inhábiles adicionales (feriados regionales, interferiados), uno por línea en formato AAAA-MM-DD</label>
-        <textarea id="c-extra" rows="3" placeholder="2026-12-24"></textarea>
-      </details>
-    </div>
     <div class="plazos-tablas">
+    <p class="plazos-intro">Plazos del procedimiento disciplinario (Ley 18.834). Para calcular un vencimiento, toca «Calcular» en el trámite o abre la pestaña <button type="button" class="lnk" data-ir="calculadora">Calculadora</button>.</p>
     <div class="p-buscar"><label for="p-q">Buscar trámite</label><input id="p-q" type="search" placeholder="Descargos, prueba, reclamo, prescripción…" autocomplete="off"></div>
     <div class="panel"><table class="tabla-plazos"><caption>Investigación sumaria</caption>
       <thead><tr><th>Trámite</th><th>Plazo</th><th>Norma</th></tr></thead><tbody>
@@ -648,6 +638,28 @@ footer{color:var(--gris);font-size:.85rem;border-top:1px solid var(--borde);padd
     <p class="nota-pie">Todos los plazos del Título V son de días hábiles (art. 145). En municipios (Ley 18.883) rigen los arts. 124, 133, 135 a 139, 143 y 154 a 156.</p>
     <p class="nota-pie" id="p-vacio" hidden>Ningún trámite coincide con la búsqueda.</p>
     </div>
+  </section>
+
+  <section id="v-calculadora" class="calculadora" role="tabpanel" aria-labelledby="tab-calculadora" hidden>
+    <div class="calc-grid">
+    <div class="panel calc" id="calc">
+      <h2>Calculadora de plazos</h2>
+      <p class="calc-intro">Indica cuándo se notificó y el plazo: te digo el día en que vence, cuántos días quedan y qué días no se cuentan. Los plazos de referencia están en la pestaña <button type="button" class="lnk" data-ir="plazos">Plazos</button>.</p>
+      <label for="c-tramite">Trámite</label><select id="c-tramite"></select>
+      <p class="calc-norma" id="c-norma"></p>
+      <label for="c-fecha" id="c-fecha-l">Fecha de notificación o de inicio</label><input type="date" id="c-fecha">
+      <div class="calc-fila">
+        <div><label for="c-n">Plazo</label><input type="number" id="c-n" min="1" max="999" inputmode="numeric" value="5"></div>
+        <div><label for="c-unidad">Unidad</label><select id="c-unidad"><option value="habiles">Días hábiles</option><option value="corridos">Días corridos</option><option value="meses">Meses</option><option value="anios">Años</option></select></div>
+      </div>
+      <label class="check"><input type="checkbox" id="c-carta"> <span>Notificado por <strong>carta certificada</strong>: la fecha indicada es la del despacho (se entiende notificado 3 días hábiles después)</span></label>
+      <label class="check" id="c-prorroga-l"><input type="checkbox" id="c-prorroga" checked> <span>Si vence en día inhábil, pasa al día hábil siguiente</span></label>
+      <details class="calc-ayuda" id="c-ayuda"><summary>Cómo se calcula y días inhábiles</summary><div id="c-ayuda-txt"></div>
+        <label for="c-extra">Días inhábiles adicionales (feriados regionales, interferiados), uno por línea en formato AAAA-MM-DD</label>
+        <textarea id="c-extra" rows="3" placeholder="2026-12-24"></textarea>
+      </details>
+    </div>
+      <div class="panel calc-res-p"><h2 class="sr">Resultado</h2><div class="calc-res" id="c-res" aria-live="polite"></div></div>
     </div>
   </section>
 </main>
@@ -1349,10 +1361,10 @@ function preguntar(){
 function nuevaConsulta(){ if (ctlAbogado) ctlAbogado.abort(); turnos = []; pintarConversacion(); sugerencias(); }
 
 function vista(v){
-  var vistas = ["repositorio","boletines","plazos"]; if (sampleFn) vistas.push("abogado");
+  var vistas = ["repositorio","boletines","plazos","calculadora"]; if (sampleFn) vistas.push("abogado");
   if (vistas.indexOf(v) < 0) v = "repositorio";
   document.querySelectorAll(".pestanas button").forEach(function(b){ var sel = b.getAttribute("data-vista") === v; b.setAttribute("aria-selected", sel ? "true" : "false"); b.tabIndex = sel ? 0 : -1; });
-  ["repositorio","boletines","plazos","abogado"].forEach(function(x){ $("#v-" + x).hidden = x !== v; });
+  ["repositorio","boletines","plazos","calculadora","abogado"].forEach(function(x){ $("#v-" + x).hidden = x !== v; });
   $("#copiar").hidden = $(".grupo-repo").hidden = $("#b-resumen").hidden = v !== "repositorio";
   setTimeout(ajustarAlto, 0);
 }
@@ -1386,7 +1398,7 @@ document.addEventListener("click", function(e){
   var bp = e.target.closest("[data-bol-paso]");
   if (bp) { if (bp.disabled) return; var ni = indiceBol() + (+bp.getAttribute("data-bol-paso")); if (bols[ni]) elegirBol(bols[ni].fecha); return; }
   var bc = e.target.closest("[data-calc]");
-  if (bc) { $("#c-tramite").value = bc.getAttribute("data-calc"); elegirTramite(+bc.getAttribute("data-calc")); if (!enTres()) $("#calc").scrollIntoView({block: "start"}); return $("#c-fecha").focus({preventScroll: true}); }
+  if (bc) { $("#c-tramite").value = bc.getAttribute("data-calc"); elegirTramite(+bc.getAttribute("data-calc")); location.hash = "calculadora"; vista("calculadora"); window.scrollTo(0, 0); return $("#c-fecha").focus({preventScroll: true}); }
   if (e.target.closest("#c-copiar")) { if (ultimoCalc) (navigator.clipboard ? navigator.clipboard.writeText(ultimoCalc.texto) : Promise.reject()).then(function(){ $("#c-msg").textContent = "Resultado copiado."; }, function(){ window.prompt("Copia el resultado:", ultimoCalc.texto); }); return; }
   if (e.target.closest("#c-ics")) return icsCalc();
   var tp = e.target.closest("[data-pagina]");
