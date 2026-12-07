@@ -331,6 +331,95 @@ main.contenedor{padding-top:24px;padding-bottom:60px}
 .tabla-plazos td.norma{color:var(--gris);font-size:.9rem}
 .plazos .panel{margin-bottom:14px;overflow:hidden}
 .nota-pie{color:var(--gris);font-size:.9rem}
+/* ---------- Boletines: lista + visor ---------- */
+.bol-lista{margin-bottom:12px}
+.bol-titulo{margin:0 0 8px;font-size:1rem;color:var(--navy)}
+.bol-titulo span{color:var(--gris);font-weight:600;font-size:.85rem}
+#bol-q,#p-q{width:100%;height:44px;padding:0 10px;border:1px solid var(--borde);border-radius:7px;background:var(--blanco);font-size:1rem}
+.bol-sel-l{display:block;font-size:.8rem;font-weight:600;color:var(--gris);margin:10px 0 4px}
+#bol-sel{width:100%;height:44px;padding:0 8px;border:1px solid var(--borde);border-radius:7px;background:var(--blanco);font-size:1rem}
+.bol-items{display:none}
+.bol-item{display:block;padding:10px 12px;border:1px solid #DBE2EC;border-radius:7px;cursor:pointer;background:var(--blanco)}
+.bol-item:hover{background:#F5F8FD}
+.bol-item[aria-current=true]{background:#E0ECFC;border-color:#9DBBE6}
+.bol-item .f{display:block;font-size:.78rem;font-weight:600;color:#687991}
+.bol-item .t{display:block;margin:2px 0;font-size:.92rem;font-weight:600;line-height:1.35;color:var(--navy);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bol-item .n{display:block;font-size:.78rem;color:#687991}
+.bol-sin{color:var(--gris);font-size:.9rem;padding:8px 2px}
+.bol-nav{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-bottom:6px}
+.bol-nav .meta{margin:0}
+.bol-nav .botones{display:flex;gap:6px}
+.bol-nav .boton-sec{min-height:38px}
+.boletin p.resumen{max-width:none;text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+.boletin li{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+.bol-docs-t{margin:22px 0 10px!important;padding-top:16px;border-top:1px solid var(--borde)}
+.bol-docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.bol-docs .doc{padding:10px 12px;border:1px solid #DBE2EC;border-left:3px solid var(--borde);border-radius:7px}
+.bol-docs .doc.p-alta{border-left-color:var(--rojo)} .bol-docs .doc.p-media{border-left-color:#D9A21B} .bol-docs .doc.p-baja{border-left-color:#4C9A6E}
+.bol-docs .doc:hover{background:#F5F8FD}
+.bol-docs .linea-meta{display:block;font-size:.78rem;color:#687991}
+.bol-docs .doc h4{margin:3px 0 0;font-size:.93rem;line-height:1.35;color:var(--navy)}
+/* ---------- Plazos: calculadora + tablas ---------- */
+.calc{padding:18px 18px 14px;margin-bottom:16px;border-top:4px solid var(--azul)}
+.calc h2{margin:0 0 4px;font-size:1.2rem;color:var(--navy)}
+.calc-intro{margin:0 0 6px;color:var(--gris);font-size:.9rem}
+.calc label{display:block;font-size:.8rem;font-weight:600;color:var(--gris);margin:12px 0 4px}
+.calc input[type=date],.calc input[type=number],.calc select,.calc textarea{width:100%;min-height:44px;padding:0 10px;border:1px solid var(--borde);border-radius:7px;background:var(--blanco);font-size:1rem;color:var(--texto)}
+.calc textarea{padding:8px 10px;font-family:inherit}
+.calc-norma{margin:4px 0 0;font-size:.82rem;color:var(--gris)}
+.calc-norma:empty{display:none}
+.calc-fila{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.calc label.check{display:flex;gap:8px;align-items:flex-start;font-weight:400;color:var(--texto);font-size:.9rem;margin-top:12px;cursor:pointer}
+.calc label.check input{width:20px;height:20px;margin:1px 0 0;flex:0 0 auto}
+.calc-res{margin-top:16px;border-top:1px solid var(--borde);padding-top:14px}
+.vence-l{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#687991}
+.vence-f{font-size:1.45rem;font-weight:700;line-height:1.25;color:var(--navy);margin:2px 0 8px}
+.vence-f::first-letter{text-transform:uppercase}
+.estado-p{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.9rem;padding:4px 12px;border-radius:999px}
+.estado-p.ok{background:var(--verde-f);color:var(--verde)} .estado-p.aviso{background:var(--ambar-f);color:var(--ambar)} .estado-p.mal{background:var(--rojo-f);color:var(--rojo)}
+.calc-pasos{margin:12px 0 0;padding-left:18px;font-size:.88rem}
+.calc-pasos li{margin-bottom:4px}
+.cal-meses{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:14px}
+.cal{width:100%;border-collapse:separate;border-spacing:2px;font-size:.8rem;text-align:center;table-layout:fixed}
+.cal caption{text-align:left;font-weight:700;color:var(--navy);padding:0 0 4px;font-size:.88rem}
+.cal caption::first-letter{text-transform:uppercase}
+.cal th{color:#687991;font-weight:600;font-size:.72rem}
+.cal td{height:28px;border-radius:5px;color:var(--texto)}
+.cal td.inh{color:#8A96A6;background:repeating-linear-gradient(135deg,#EEF1F5 0 3px,#FFFFFF 3px 6px)}
+.cal td.fer{color:#7A4E00;background:#FDF3DC;font-weight:700}
+.cal td.cont{background:#E0ECFC;color:#174D94}
+.cal td.ini{box-shadow:inset 0 0 0 2px var(--navy);font-weight:700}
+.cal td.fin{background:var(--azul);color:#fff;font-weight:700}
+.cal td.hoy{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.cal-ley{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.78rem;color:var(--gris);margin-top:8px}
+.cal-ley i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+.cal-ley .l-cont{background:#E0ECFC} .cal-ley .l-fin{background:var(--azul)} .cal-ley .l-ini{box-shadow:inset 0 0 0 2px var(--navy)} .cal-ley .l-inh{background:repeating-linear-gradient(135deg,#DDE2E9 0 3px,#FFFFFF 3px 6px);border:1px solid #DDE2E9} .cal-ley .l-fer{background:#FDF3DC;border:1px solid #F0D9A8}
+.cal-nota{font-size:.8rem;color:var(--gris);margin:6px 0 0}
+.calc-acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.calc-msg{font-size:.85rem;color:var(--verde);align-self:center}
+.calc-ayuda{margin-top:14px;font-size:.88rem;border-top:1px solid var(--borde);padding-top:4px}
+.calc-ayuda summary{cursor:pointer;font-weight:600;color:var(--azul);min-height:44px;display:flex;align-items:center}
+.calc-ayuda p,.calc-ayuda ul{margin:6px 0}
+.calc-ayuda ul{padding-left:18px}
+.calc-ayuda .lnk{background:none;border:0;padding:0;color:var(--azul);text-decoration:underline;cursor:pointer;font:inherit}
+.p-buscar{margin-bottom:12px}
+.p-buscar label{display:block;font-size:.8rem;font-weight:600;color:var(--gris);margin-bottom:4px}
+.tabla-plazos td.calc-td{width:1%;white-space:nowrap;text-align:right}
+.tabla-plazos .mini{min-height:36px;padding:4px 12px;font-size:.84rem}
+.tabla-plazos tr.elegido > *{background:#E0ECFC}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (min-width:1000px){
+  .bol-grid{display:flex;gap:10px;height:calc(100vh - 200px);min-height:480px}
+  .bol-lista{flex:0 0 330px;background:var(--blanco);border:1px solid #DBE2EC;border-radius:10px;overflow:auto;padding:15px;margin:0}
+  .bol-titulo{font-size:.72rem;text-transform:uppercase;letter-spacing:1px;color:#687991;margin:2px 0 12px}
+  .bol-items{display:flex;flex-direction:column;gap:7px;margin-top:12px}
+  .bol-sel-l,#bol-sel{display:none}
+  #bol-q{height:42px;font-size:.95rem}
+  .bol-visor{flex:1 1 0;min-width:0;overflow:auto;border:1px solid #DBE2EC;border-radius:10px;background:var(--blanco)}
+  .bol-visor .boletin{margin:0;border:0;border-radius:0;padding:22px 28px}
+  .plazos-grid{display:grid;grid-template-columns:420px minmax(0,1fr);gap:20px;align-items:start}
+  .calc{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;margin:0}
+}
 
 /* Abogado (beta) */
 .beta{display:inline-block;font-size:.7rem;font-weight:700;background:#F4C542;color:#3B2F00;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px}
@@ -471,7 +560,17 @@ footer{color:var(--gris);font-size:.85rem;border-top:1px solid var(--borde);padd
     </div>
   </section>
 
-  <section id="v-boletines" role="tabpanel" aria-labelledby="tab-boletines" hidden><div id="boletin"></div><div id="ediciones"></div></section>
+  <section id="v-boletines" role="tabpanel" aria-labelledby="tab-boletines" hidden>
+    <div class="bol-grid" id="bol-grid">
+      <aside class="bol-lista" aria-label="Lista de boletines">
+        <h3 class="bol-titulo">Boletines <span id="bol-cuenta"></span></h3>
+        <input id="bol-q" type="search" placeholder="Buscar en los boletines" aria-label="Buscar en los boletines" autocomplete="off">
+        <label for="bol-sel" class="bol-sel-l">Elegir boletín</label><select id="bol-sel"></select>
+        <div id="ediciones" class="bol-items"></div>
+      </aside>
+      <div class="bol-visor" id="boletin"></div>
+    </div>
+  </section>
 
   <section id="v-abogado" role="tabpanel" aria-labelledby="tab-abogado" hidden>
     <div class="panel abogado-intro">
@@ -489,6 +588,27 @@ footer{color:var(--gris);font-size:.85rem;border-top:1px solid var(--borde);padd
   </section>
 
   <section id="v-plazos" class="plazos" role="tabpanel" aria-labelledby="tab-plazos" hidden>
+    <div class="plazos-grid">
+    <div class="panel calc" id="calc">
+      <h2>Calculadora de plazos</h2>
+      <p class="calc-intro">Indica cuándo se notificó y el plazo: te digo el día en que vence, cuántos días quedan y qué días no se cuentan.</p>
+      <label for="c-tramite">Trámite</label><select id="c-tramite"></select>
+      <p class="calc-norma" id="c-norma"></p>
+      <label for="c-fecha" id="c-fecha-l">Fecha de notificación o de inicio</label><input type="date" id="c-fecha">
+      <div class="calc-fila">
+        <div><label for="c-n">Plazo</label><input type="number" id="c-n" min="1" max="999" inputmode="numeric" value="5"></div>
+        <div><label for="c-unidad">Unidad</label><select id="c-unidad"><option value="habiles">Días hábiles</option><option value="corridos">Días corridos</option><option value="meses">Meses</option><option value="anios">Años</option></select></div>
+      </div>
+      <label class="check"><input type="checkbox" id="c-carta"> <span>Notificado por <strong>carta certificada</strong>: la fecha indicada es la del despacho (se entiende notificado 3 días hábiles después)</span></label>
+      <label class="check" id="c-prorroga-l"><input type="checkbox" id="c-prorroga" checked> <span>Si vence en día inhábil, pasa al día hábil siguiente</span></label>
+      <div class="calc-res" id="c-res" aria-live="polite"></div>
+      <details class="calc-ayuda" id="c-ayuda"><summary>Cómo se calcula y días inhábiles</summary><div id="c-ayuda-txt"></div>
+        <label for="c-extra">Días inhábiles adicionales (feriados regionales, interferiados), uno por línea en formato AAAA-MM-DD</label>
+        <textarea id="c-extra" rows="3" placeholder="2026-12-24"></textarea>
+      </details>
+    </div>
+    <div class="plazos-tablas">
+    <div class="p-buscar"><label for="p-q">Buscar trámite</label><input id="p-q" type="search" placeholder="Descargos, prueba, reclamo, prescripción…" autocomplete="off"></div>
     <div class="panel"><table class="tabla-plazos"><caption>Investigación sumaria</caption>
       <thead><tr><th>Trámite</th><th>Plazo</th><th>Norma</th></tr></thead><tbody>
       <tr><th scope="row">Notificar al denunciante si se desestima su denuncia (art. 84 l y m)</th><td class="plazo">5 días</td><td class="norma">Art. 126, resolución fundada; puede reclamar por el art. 160</td></tr>
@@ -526,6 +646,9 @@ footer{color:var(--gris);font-size:.85rem;border-top:1px solid var(--borde);padd
       <tr><th scope="row">Prescripción de la acción</th><td class="plazo">4 años</td><td class="norma">Arts. 158 y 159; se suspende con los cargos y vuelve a correr si el proceso se paraliza más de 2 años</td></tr>
     </tbody></table></div>
     <p class="nota-pie">Todos los plazos del Título V son de días hábiles (art. 145). En municipios (Ley 18.883) rigen los arts. 124, 133, 135 a 139, 143 y 154 a 156.</p>
+    <p class="nota-pie" id="p-vacio" hidden>Ningún trámite coincide con la búsqueda.</p>
+    </div>
+    </div>
   </section>
 </main>
 
@@ -622,7 +745,7 @@ function cargar(){
   });
 }
 
-function render(){ boletin(); opciones(); lista(); ediciones(); opcionesAbogado(); }
+function render(){ boletin(); opciones(); lista(); ediciones(); opcionesAbogado(); if ($("#c-res")) calcular(); }
 
 function lineas(t){ return (t || "").split("\n").map(function(s){ return s.replace(/^[•\-\s]+|^\d+\)\s*/g, "").trim(); }).filter(Boolean); }
 
@@ -636,22 +759,42 @@ function listaBoletin(t){
   });
   return html + (abierta ? "</ul>" : "");
 }
+var bolSel = null;
+function indiceBol(){ for (var i = 0; i < bols.length; i++) if (bols[i].fecha === bolSel) return i; return 0; }
+function textoBol(b){ return norm([b.titulo, b.resumen, b.destacados, b.alertas, b.fecha, fecha(b.fecha, true)].join(" ")); }
 function boletin(){
-  var b = bols[0];
-  if (!b) { $("#boletin").innerHTML = ""; return; }
-  var dest = lineas(b.destacados), al = lineas(b.alertas), n = (b.dictamen_ids || []).length;
-  $("#boletin").innerHTML = '<article class="panel boletin">'
-    + '<p class="meta">Último boletín · ' + esc(fecha(b.fecha, true)) + '</p>'
+  var caja = $("#boletin");
+  if (!bols.length) { caja.innerHTML = '<div class="panel vacio">Aún no hay boletines publicados.</div>'; return; }
+  var i = indiceBol(), b = bols[i]; bolSel = b.fecha;
+  var dest = lineas(b.destacados), al = lineas(b.alertas);
+  var docs = (b.dictamen_ids || []).map(function(id){ return rows.filter(function(x){ return x.id === id; })[0]; }).filter(Boolean);
+  caja.innerHTML = '<article class="panel boletin">'
+    + '<div class="bol-nav"><p class="meta">' + (i === 0 ? "Último boletín" : "Boletín " + (bols.length - i) + " de " + bols.length) + ' · ' + esc(fecha(b.fecha, true)) + '</p>'
+    + '<div class="botones"><button type="button" class="boton-sec" data-bol-paso="1"' + (i >= bols.length - 1 ? " disabled" : "") + ' aria-label="Boletín anterior">‹ Anterior</button><button type="button" class="boton-sec" data-bol-paso="-1"' + (i === 0 ? " disabled" : "") + ' aria-label="Boletín siguiente">Siguiente ›</button></div></div>'
     + '<h2>' + esc(b.titulo) + '</h2>'
     + '<p class="resumen">' + esc(b.resumen) + '</p>'
     + ((dest.length || al.length) ? '<div class="boletin-cols">'
         + (dest.length ? '<div><h3>Lo más importante</h3>' + listaBoletin(b.destacados) + '</div>' : "")
         + (al.length ? '<div><h3>Qué revisar en tus sumarios</h3>' + listaBoletin(b.alertas) + '</div>' : "")
       + '</div>' : "")
-    + '<div class="acciones">' + (n ? '<button class="boton" type="button" data-edicion="' + esc(b.fecha) + '">Ver los ' + n + ' documentos de este boletín</button>' : "")
-    + '</div>'
+    + (docs.length ? '<h3 class="bol-docs-t">Documentos de este boletín (' + docs.length + ')</h3><div class="bol-docs">' + docs.map(function(r){
+        var f = fecha(ordenFecha(r));
+        return '<article class="doc p-' + esc(r.prioridad) + '" data-id="' + esc(r.id) + '" tabindex="0" role="button" aria-label="Abrir ficha: ' + esc(r.titulo) + '"><span class="linea-meta">' + esc(r.tipo) + ' · ' + esc(r.numero || "Sin número") + (f ? ' · ' + esc(f) : "") + (fav[r.id] ? ' ★' : "") + '</span><h4>' + esc(r.titulo) + '</h4></article>';
+      }).join("") + '</div>' : "")
+    + (docs.length ? '<div class="acciones"><button class="boton" type="button" data-edicion="' + esc(b.fecha) + '">Ver estos ' + docs.length + ' documentos en el repositorio</button></div>' : "")
     + '</article>';
 }
+function ediciones(){
+  var q = norm(($("#bol-q") || {value: ""}).value.trim()), ws = q.split(/\s+/).filter(Boolean);
+  var lista = bols.filter(function(b){ var t = textoBol(b); return ws.every(function(w){ return t.indexOf(w) >= 0; }); });
+  $("#bol-cuenta").textContent = bols.length ? (lista.length === bols.length ? "(" + bols.length + ")" : "(" + lista.length + " de " + bols.length + ")") : "";
+  $("#ediciones").innerHTML = lista.length ? lista.map(function(b){
+    var n = (b.dictamen_ids || []).length;
+    return '<div class="bol-item" role="button" tabindex="0" data-bol="' + esc(b.fecha) + '" aria-current="' + (b.fecha === bolSel) + '"><span class="f">' + esc(fecha(b.fecha, true)) + '</span><span class="t">' + esc(b.titulo) + '</span><span class="n">' + n + (n === 1 ? " documento" : " documentos") + '</span></div>';
+  }).join("") : '<p class="bol-sin">' + (bols.length ? "Ningún boletín coincide con la búsqueda." : "Aún no hay boletines.") + '</p>';
+  $("#bol-sel").innerHTML = lista.map(function(b){ return '<option value="' + esc(b.fecha) + '"' + (b.fecha === bolSel ? " selected" : "") + '>' + esc(fecha(b.fecha)) + ' · ' + esc(b.titulo) + '</option>'; }).join("") || '<option value="">Sin resultados</option>';
+}
+function elegirBol(f){ bolSel = f; boletin(); ediciones(); var v = $("#boletin"); if (enTres()) { var bv = $(".bol-visor"); if (bv) bv.scrollTop = 0; } else v.scrollIntoView({block: "start"}); }
 
 function pintarEtapas(){
   var caja = $("#etapas"), sx = caja ? caja.scrollLeft : 0;
@@ -842,6 +985,139 @@ function resumen(v){
   caja.innerHTML = html;
   caja.classList.toggle("abierto", graficosAbiertos);
 }
+/* ---- Calculadora de plazos ---- */
+function Dt(y, m, d){ return new Date(Date.UTC(y, m - 1, d)); }
+function Dp(t){ var p = String(t || "").split("-"); return p.length === 3 ? Dt(+p[0], +p[1], +p[2]) : null; }
+function isoD(d){ return d.toISOString().slice(0, 10); }
+function masDias(d, n){ return new Date(d.getTime() + n * 864e5); }
+function hoyIso(){ var h = new Date(); return h.getFullYear() + "-" + ("0" + (h.getMonth() + 1)).slice(-2) + "-" + ("0" + h.getDate()).slice(-2); }
+function fLarga(d){ return d.toLocaleDateString("es-CL", {timeZone: "UTC", weekday: "long", day: "numeric", month: "long", year: "numeric"}); }
+function fCorta(d){ return d.toLocaleDateString("es-CL", {timeZone: "UTC", weekday: "short", day: "numeric", month: "short"}); }
+function pascua(y){ var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mes = Math.floor((h + l - 7 * m + 114) / 31), dia = ((h + l - 7 * m + 114) % 31) + 1; return Dt(y, mes, dia); }
+/* Ley 19.668: si cae martes, miércoles o jueves pasa al lunes anterior; si cae viernes, al lunes siguiente */
+function alLunes(y, m, d){ var x = Dt(y, m, d), w = x.getUTCDay(); return (w >= 2 && w <= 4) ? masDias(x, 1 - w) : w === 5 ? masDias(x, 3) : x; }
+var SOLSTICIO = {2021: 21, 2022: 21, 2023: 21, 2024: 20, 2025: 20, 2026: 21, 2027: 21, 2028: 20, 2029: 20, 2030: 21};
+var cacheFer = {};
+function feriadosAnio(y){
+  if (cacheFer[y]) return cacheFer[y];
+  var f = {}, put = function(d, n){ f[isoD(d)] = n; }, p = pascua(y);
+  put(Dt(y, 1, 1), "Año Nuevo"); if (Dt(y, 1, 1).getUTCDay() === 0) put(Dt(y, 1, 2), "Feriado del 2 de enero");
+  put(masDias(p, -2), "Viernes Santo"); put(masDias(p, -1), "Sábado Santo");
+  put(Dt(y, 5, 1), "Día del Trabajo"); put(Dt(y, 5, 21), "Día de las Glorias Navales");
+  if (y >= 2021) put(Dt(y, 6, SOLSTICIO[y] || 21), "Día de los Pueblos Indígenas");
+  put(alLunes(y, 6, 29), "San Pedro y San Pablo"); put(Dt(y, 7, 16), "Virgen del Carmen"); put(Dt(y, 8, 15), "Asunción de la Virgen");
+  var s18 = Dt(y, 9, 18).getUTCDay(); if (s18 === 2) put(Dt(y, 9, 17), "Feriado de Fiestas Patrias"); if (s18 === 3) put(Dt(y, 9, 20), "Feriado de Fiestas Patrias");
+  put(Dt(y, 9, 18), "Independencia Nacional"); put(Dt(y, 9, 19), "Glorias del Ejército");
+  put(alLunes(y, 10, 12), "Encuentro de Dos Mundos");
+  var o31 = Dt(y, 10, 31).getUTCDay(); put(o31 === 2 ? Dt(y, 10, 27) : o31 === 3 ? Dt(y, 11, 2) : Dt(y, 10, 31), "Día de las Iglesias Evangélicas");
+  put(Dt(y, 11, 1), "Día de Todos los Santos"); put(Dt(y, 12, 8), "Inmaculada Concepción"); put(Dt(y, 12, 25), "Navidad");
+  return (cacheFer[y] = f);
+}
+var extrasInh = {};
+function leerExtras(){ extrasInh = {}; String(($("#c-extra") || {value: ""}).value).split(/[\s,;]+/).forEach(function(t){ if (/^\d{4}-\d{2}-\d{2}$/.test(t)) extrasInh[t] = "Día inhábil agregado"; }); }
+function feriado(d){ var k = isoD(d); return feriadosAnio(d.getUTCFullYear())[k] || extrasInh[k] || ""; }
+function esHabil(d){ var w = d.getUTCDay(); return w !== 0 && w !== 6 && !feriado(d); }
+function sumarHabiles(d, n){ var c = 0, salt = []; while (c < n) { d = masDias(d, 1); if (esHabil(d)) c++; else salt.push(d); } return {fin: d, salt: salt}; }
+function sumarMeses(d, n){ var y = d.getUTCFullYear(), m = d.getUTCMonth() + n, dia = d.getUTCDate(), ult = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(); return new Date(Date.UTC(y, m, Math.min(dia, ult))); }
+function habilesEntre(a, b){ var c = 0, d = a; while (d < b) { d = masDias(d, 1); if (esHabil(d)) c++; } return c; }
+var TRAMITES = [], ultimoCalc = null;
+function prepararPlazos(){
+  var opts = '<option value="">Plazo personalizado</option>', grupoAct = null;
+  [].forEach.call(document.querySelectorAll("#v-plazos .tabla-plazos"), function(tb){
+    var grupo = tb.caption ? tb.caption.textContent : "";
+    tb.querySelector("thead tr").insertAdjacentHTML("beforeend", '<th><span class="sr">Calcular</span></th>');
+    [].forEach.call(tb.querySelectorAll("tbody tr"), function(tr){
+      var nombre = tr.querySelector("th").textContent, pz = tr.querySelector(".plazo").textContent.trim(), norma = tr.querySelector(".norma").textContent;
+      var m = /^(?:Hasta |Más de )?(\d+)(?:er)?\s*(?:\+\s*(\d+)\s*)?(días hábiles|días|día|años)/.exec(pz), td = "";
+      if (m && !/carta certificada/i.test(nombre)) {
+        var i = TRAMITES.length;
+        TRAMITES.push({grupo: grupo, nombre: nombre, n: +m[1], extra: m[2] ? +m[2] : 0, unidad: /años/.test(m[3]) ? "anios" : "habiles", norma: norma, tr: tr});
+        if (grupo !== grupoAct) { opts += (grupoAct === null ? "" : "</optgroup>") + '<optgroup label="' + esc(grupo) + '">'; grupoAct = grupo; }
+        opts += '<option value="' + i + '">' + esc(nombre) + ' (' + esc(pz) + ')</option>';
+        td = '<button type="button" class="boton-sec mini" data-calc="' + i + '" aria-label="Calcular el plazo de ' + esc(nombre) + '">Calcular</button>';
+      }
+      tr.insertAdjacentHTML("beforeend", '<td class="calc-td">' + td + '</td>');
+    });
+  });
+  $("#c-tramite").innerHTML = opts + (grupoAct === null ? "" : "</optgroup>");
+  $("#c-fecha").value = hoyIso();
+}
+function elegirTramite(i){
+  var t = TRAMITES[i];
+  [].forEach.call(document.querySelectorAll("#v-plazos tr.elegido"), function(x){ x.classList.remove("elegido"); });
+  if (t) { $("#c-n").value = t.n; $("#c-unidad").value = t.unidad; t.tr.classList.add("elegido"); $("#c-norma").textContent = t.norma + (t.extra ? " · Prorrogable por " + t.extra + " días más." : ""); }
+  else $("#c-norma").textContent = "";
+  calcular();
+}
+function calMes(y, m, marca){
+  var pri = Dt(y, m, 1), dias = new Date(Date.UTC(y, m, 0)).getUTCDate(), off = (pri.getUTCDay() + 6) % 7, h = "", celda = 0;
+  var cap = pri.toLocaleDateString("es-CL", {timeZone: "UTC", month: "long", year: "numeric"});
+  h += '<table class="cal"><caption>' + esc(cap) + '</caption><thead><tr><th>L</th><th>M</th><th>M</th><th>J</th><th>V</th><th>S</th><th>D</th></tr></thead><tbody><tr>';
+  for (var i = 0; i < off; i++) { h += "<td></td>"; celda++; }
+  for (var d = 1; d <= dias; d++) {
+    var x = Dt(y, m, d), k = isoD(x), cls = marca(x), fer = feriado(x);
+    if (celda && celda % 7 === 0) h += "</tr><tr>";
+    h += '<td class="' + cls + '"' + (fer ? ' title="' + esc(fer) + '"' : "") + '>' + d + '</td>'; celda++;
+  }
+  while (celda % 7) { h += "<td></td>"; celda++; }
+  return h + "</tr></tbody></table>";
+}
+function calcular(){
+  leerExtras();
+  var res = $("#c-res"), ini = Dp($("#c-fecha").value), n = parseInt($("#c-n").value, 10), u = $("#c-unidad").value, carta = $("#c-carta").checked;
+  $("#c-prorroga-l").hidden = u !== "corridos";
+  $("#c-fecha-l").textContent = carta ? "Fecha de despacho de la carta certificada" : "Fecha de notificación o de inicio";
+  ayudaCalc();
+  if (!ini || !(n > 0) || n > 999) { res.innerHTML = '<p class="cal-nota">Indica una fecha y un plazo de 1 a 999.</p>'; ultimoCalc = null; return; }
+  var pasos = [], salt = [], notif = ini;
+  if (carta) { var rc = sumarHabiles(ini, 3); notif = rc.fin; salt = salt.concat(rc.salt); pasos.push("Carta despachada el " + fCorta(ini) + ": se entiende notificado el " + fCorta(notif) + " (3 días hábiles después)."); }
+  var fin;
+  if (u === "habiles") { var r = sumarHabiles(notif, n); fin = r.fin; salt = salt.concat(r.salt); pasos.push("Se cuentan " + n + " días hábiles desde el día siguiente a la notificación (" + fCorta(masDias(notif, 1)) + ")."); }
+  else if (u === "corridos") { fin = masDias(notif, n); pasos.push("Se cuentan " + n + " días corridos desde el día siguiente a la notificación."); }
+  else { fin = sumarMeses(notif, u === "anios" ? 12 * n : n); pasos.push("Se cuenta " + n + (u === "anios" ? (n === 1 ? " año" : " años") : (n === 1 ? " mes" : " meses")) + " de fecha a fecha desde el " + fCorta(notif) + "."); }
+  if (u !== "habiles" && (u !== "corridos" || $("#c-prorroga").checked) && !esHabil(fin)) { var f0 = fin; while (!esHabil(fin)) fin = masDias(fin, 1); pasos.push("El " + fCorta(f0) + " es inhábil" + (feriado(f0) ? " (" + feriado(f0) + ")" : "") + ": el plazo pasa al " + fCorta(fin) + "."); }
+  var fers = salt.filter(function(d){ return feriado(d); });
+  if (u === "habiles" || carta) { var finde = salt.length - fers.length; pasos.push("No se contaron " + salt.length + (salt.length === 1 ? " día inhábil" : " días inhábiles") + ": " + finde + " de fin de semana" + (fers.length ? " y " + fers.length + (fers.length === 1 ? " feriado" : " feriados") + " (" + fers.map(function(d){ return fCorta(d) + ", " + feriado(d); }).join("; ") + ")" : "") + "."); }
+  var hoy = Dp(hoyIso()), est;
+  if (hoy > fin) { var hace = Math.round((hoy - fin) / 864e5); est = '<span class="estado-p mal">✕ Vencido hace ' + hace + (hace === 1 ? " día" : " días") + '</span>'; }
+  else if (+hoy === +fin) est = '<span class="estado-p aviso">! Vence hoy</span>';
+  else { var qh = habilesEntre(hoy, fin), qc = Math.round((fin - hoy) / 864e5); est = '<span class="estado-p ' + (qh <= 2 ? "aviso" : "ok") + '">' + (qh <= 2 ? "! " : "✓ ") + 'Quedan ' + qh + (qh === 1 ? " día hábil" : " días hábiles") + ' (' + qc + (qc === 1 ? " día corrido" : " días corridos") + ')</span>'; }
+  /* Calendario: meses entre la notificación y el vencimiento (hasta 3; si son más, los 2 últimos) */
+  var meses = [], y = notif.getUTCFullYear(), m = notif.getUTCMonth() + 1, yf = fin.getUTCFullYear(), mf = fin.getUTCMonth() + 1;
+  while (y < yf || (y === yf && m <= mf)) { meses.push([y, m]); m++; if (m > 12) { m = 1; y++; } if (meses.length > 40) break; }
+  var corte = meses.length > 3; if (corte) meses = meses.slice(-2);
+  var hoyK = isoD(hoy), iniK = isoD(notif), finK = isoD(fin);
+  var marca = function(x){ var k = isoD(x), c = [];
+    if (k === finK) c.push("fin"); else if (k === iniK) c.push("ini");
+    else if (k > iniK && k < finK) c.push(u === "habiles" ? (esHabil(x) ? "cont" : (feriado(x) ? "fer" : "inh")) : (feriado(x) ? "fer" : (esHabil(x) ? "cont" : "inh")));
+    else if (feriado(x)) c.push("fer"); else if (!esHabil(x)) c.push("inh");
+    if (k === hoyK) c.push("hoy"); return c.join(" "); };
+  var nombreT = $("#c-tramite").value !== "" ? TRAMITES[+$("#c-tramite").value].nombre : "Plazo de " + n + " " + $("#c-unidad").selectedOptions[0].textContent.toLowerCase();
+  ultimoCalc = {fin: fin, nombre: nombreT, notif: notif, texto: nombreT + ": notificado el " + fLarga(notif) + "; vence el " + fLarga(fin) + "."};
+  res.innerHTML = '<div class="vence-l">Vence el</div><div class="vence-f">' + esc(fLarga(fin)) + '</div>' + est
+    + '<ol class="calc-pasos">' + pasos.map(function(t){ return "<li>" + esc(t) + "</li>"; }).join("") + '</ol>'
+    + '<div class="cal-meses">' + meses.map(function(a){ return calMes(a[0], a[1], marca); }).join("") + '</div>'
+    + (corte ? '<p class="cal-nota">Se muestran los dos últimos meses del plazo.</p>' : "")
+    + '<div class="cal-ley"><span><i class="l-ini"></i>Notificación</span><span><i class="l-cont"></i>Días que se cuentan</span><span><i class="l-inh"></i>Fin de semana</span><span><i class="l-fer"></i>Feriado</span><span><i class="l-fin"></i>Vencimiento</span><span><u>Hoy</u> subrayado</span></div>'
+    + '<div class="calc-acc"><button type="button" class="boton-sec" id="c-copiar">Copiar resultado</button>' + (PUBLICO ? '<button type="button" class="boton-sec" id="c-ics">Agregar al calendario</button>' : "") + '<span class="calc-msg" id="c-msg" aria-live="polite"></span></div>'
+    + '<p class="cal-nota">Resultado referencial: confirma el cómputo con la norma y la jurisprudencia aplicables a tu caso.</p>';
+}
+function ayudaCalc(){
+  var r84 = rows.filter(function(r){ return /084495N16/.test(r.numero || ""); })[0], y = new Date().getFullYear(), fs = feriadosAnio(y);
+  $("#c-ayuda-txt").innerHTML = '<p><strong>Días hábiles:</strong> de lunes a viernes, sin feriados. Los plazos de días del Título V del Estatuto son de días hábiles (art. 145) y la Contraloría ha señalado que los días hábiles excluyen sábados, domingos y festivos (' + (r84 ? '<button type="button" class="lnk" data-id="' + esc(r84.id) + '">dictamen 84.495/2016</button>' : "dictamen 84.495/2016") + '; Ley 19.880, art. 25).</p>'
+    + '<p><strong>Inicio:</strong> el plazo empieza a correr el día siguiente a la notificación. En meses o años se cuenta de fecha a fecha y, si el último día es inhábil, se pasa al hábil siguiente.</p>'
+    + '<p><strong>Feriados ' + y + ' considerados:</strong></p><ul>' + Object.keys(fs).sort().map(function(k){ return "<li>" + esc(fCorta(Dp(k))) + " · " + esc(fs[k]) + "</li>"; }).join("") + '</ul>'
+    + '<p>Se calculan con las reglas legales (incluidos los traslados de San Pedro y San Pablo, el 12 de octubre y el Día de las Iglesias Evangélicas). Los feriados regionales, los interferiados y los feriados nuevos que dicte una ley deben agregarse abajo.</p>';
+}
+function icsCalc(){
+  if (!ultimoCalc) return;
+  var f = ultimoCalc.fin, d1 = isoD(f).replace(/-/g, ""), d2 = isoD(masDias(f, 1)).replace(/-/g, ""), t = function(x){ return String(x).replace(/[\\;,]/g, function(c){ return "\\" + c; }).replace(/\n/g, "\\n"); };
+  var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Repositorio CGR//Calculadora de plazos//ES", "BEGIN:VEVENT", "UID:" + d1 + "-" + Date.now() + "@repositorio-cgr", "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z", "DTSTART;VALUE=DATE:" + d1, "DTEND;VALUE=DATE:" + d2, "SUMMARY:" + t("Vence: " + ultimoCalc.nombre), "DESCRIPTION:" + t(ultimoCalc.texto + " Calculado en el Repositorio de Jurisprudencia CGR (referencial)."), "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:" + t("Mañana vence: " + ultimoCalc.nombre), "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  var url = URL.createObjectURL(new Blob([ics], {type: "text/calendar;charset=utf-8"})), a = document.createElement("a");
+  a.href = url; a.download = "vencimiento-" + isoD(f) + ".ics"; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+  $("#c-msg").textContent = "Archivo de calendario descargado.";
+}
 /* ---- Visor documental (computador) ---- */
 function marcarActivo(){ [].forEach.call(document.querySelectorAll("#lista .doc"), function(d){ d.classList.toggle("activo", visorModo === "doc" && d.getAttribute("data-id") === fichaActual); }); }
 function actualizarVisor(pag){
@@ -879,9 +1155,13 @@ function ubicarFicha(){
   }
 }
 function ajustarAlto(){
-  var repo = $("#repo"); if (!enTres() || $("#v-repositorio").hidden) return;
-  var top = repo.getBoundingClientRect().top + (window.pageYOffset || 0);
-  repo.style.height = Math.max(480, window.innerHeight - top - 12) + "px";
+  [["#repo", "#v-repositorio"], ["#bol-grid", "#v-boletines"]].forEach(function(par){
+    var el = $(par[0]); if (!el) return;
+    if (!enTres()) { el.style.height = ""; return; }
+    if ($(par[1]).hidden) return;
+    var top = el.getBoundingClientRect().top + (window.pageYOffset || 0);
+    el.style.height = Math.max(480, window.innerHeight - top - 12) + "px";
+  });
 }
 function aplicarAnchos(){
   var an = load("cgr-anchos") || {};
@@ -906,20 +1186,6 @@ function contarFiltros(){
   var bl = $(".limpiar-todo"); if (bl) bl.disabled = !filtrosActivos();
   var n = ["#f-cat","#f-sub","#f-materia","#f-tipo","#f-prio","#f-origen"].concat(mcp ? ["#f-seg"] : []).filter(function(s){ return $(s).value; }).length;
   $("#mas-filtros").textContent = (n ? "Más filtros (" + n + (n === 1 ? " activo)" : " activos)") : "Más filtros");
-}
-function ediciones(){
-  var ant = bols.slice(1);
-  /* Boletines anteriores plegados: se ven fecha, título y resumen; el detalle se abre con un botón */
-  $("#ediciones").innerHTML = !bols.length ? '<div class="panel vacio">Aún no hay boletines publicados.</div>' : !ant.length ? "" : '<div class="titulo-seccion"><h2>Boletines anteriores</h2><span>' + ant.length + '</span></div>' + ant.map(function(b, i){
-    var docs = (b.dictamen_ids || []).map(function(id){ var r = rows.filter(function(x){ return x.id === id; })[0]; return r ? '<button type="button" data-id="' + esc(id) + '">' + esc(r.numero || r.titulo) + '</button>' : ""; }).join("");
-    var nd = (b.dictamen_ids || []).length, rot = "Ver detalle" + (nd ? " y los " + nd + " documentos" : "");
-    var det = (lineas(b.destacados).length ? '<h4>Lo más importante</h4>' + listaBoletin(b.destacados) : "")
-      + (lineas(b.alertas).length ? '<h4>Qué revisar en tus sumarios</h4>' + listaBoletin(b.alertas) : "")
-      + (docs ? '<h4>Documentos de este boletín</h4><div class="docs">' + docs + '</div>' : "");
-    return '<article class="panel edicion"><p class="meta">' + esc(fecha(b.fecha, true)) + '</p><h3>' + esc(b.titulo) + '</h3><p>' + esc(b.resumen) + '</p>'
-      + (det ? '<button type="button" class="boton-sec ver-detalle" data-detalle="' + esc(rot) + '" aria-expanded="false" aria-controls="det-' + i + '">' + esc(rot) + '</button><div class="detalle" id="det-' + i + '" hidden>' + det + '</div>' : "")
-      + '</article>';
-  }).join("");
 }
 
 var ESTADO_ENLACE = {
@@ -1088,7 +1354,7 @@ function vista(v){
   document.querySelectorAll(".pestanas button").forEach(function(b){ var sel = b.getAttribute("data-vista") === v; b.setAttribute("aria-selected", sel ? "true" : "false"); b.tabIndex = sel ? 0 : -1; });
   ["repositorio","boletines","plazos","abogado"].forEach(function(x){ $("#v-" + x).hidden = x !== v; });
   $("#copiar").hidden = $(".grupo-repo").hidden = $("#b-resumen").hidden = v !== "repositorio";
-  if (v === "repositorio") setTimeout(ajustarAlto, 0);
+  setTimeout(ajustarAlto, 0);
 }
 document.querySelectorAll(".pestanas button").forEach(function(b){ b.onclick = function(){ var v = b.getAttribute("data-vista"); location.hash = v; vista(v); }; });
 window.addEventListener("hashchange", function(){ vista(location.hash.slice(1)); });
@@ -1115,6 +1381,14 @@ document.addEventListener("click", function(e){
   if (e.target.closest("[data-quitar-efecto]")) { efectoSel = ""; return filtrar(); }
   var bm = e.target.closest("[data-modo]");
   if (bm) { modoLista = bm.getAttribute("data-modo"); store("cgr-modo-lista", modoLista); pintarModo(); return lista(); }
+  var bi = e.target.closest("[data-bol]");
+  if (bi) { elegirBol(bi.getAttribute("data-bol")); var it = document.querySelector('[data-bol="' + bolSel + '"]'); if (it) it.focus({preventScroll: true}); return; }
+  var bp = e.target.closest("[data-bol-paso]");
+  if (bp) { if (bp.disabled) return; var ni = indiceBol() + (+bp.getAttribute("data-bol-paso")); if (bols[ni]) elegirBol(bols[ni].fecha); return; }
+  var bc = e.target.closest("[data-calc]");
+  if (bc) { $("#c-tramite").value = bc.getAttribute("data-calc"); elegirTramite(+bc.getAttribute("data-calc")); if (!enTres()) $("#calc").scrollIntoView({block: "start"}); return $("#c-fecha").focus({preventScroll: true}); }
+  if (e.target.closest("#c-copiar")) { if (ultimoCalc) (navigator.clipboard ? navigator.clipboard.writeText(ultimoCalc.texto) : Promise.reject()).then(function(){ $("#c-msg").textContent = "Resultado copiado."; }, function(){ window.prompt("Copia el resultado:", ultimoCalc.texto); }); return; }
+  if (e.target.closest("#c-ics")) return icsCalc();
   var tp = e.target.closest("[data-pagina]");
   if (tp) { if (tp.disabled) return; pagina = +tp.getAttribute("data-pagina"); lista(); $(".titulo-seccion").scrollIntoView({block: "start"}); var pri = $("#lista .doc"); if (pri) pri.focus({preventScroll: true}); return; }
   var dd = e.target.closest("[data-detalle]");
@@ -1128,7 +1402,11 @@ document.addEventListener("click", function(e){
   var t = e.target.closest("[data-id],[data-edicion],[data-ir],[data-quitar],[data-limpiar],[data-consultar],[data-sugerencia]"); if (!t) return;
   if (t.hasAttribute("data-consultar")) { cerrar(); $("#ctx").value = t.getAttribute("data-consultar"); nuevaConsulta(); location.hash = "abogado"; vista("abogado"); return $("#pregunta").focus(); }
   if (t.hasAttribute("data-sugerencia")) { $("#pregunta").value = t.getAttribute("data-sugerencia"); return preguntar(); }
-  if (t.hasAttribute("data-id")) { if (enTres() && t.closest("#lista")) { pilaFichas = []; fichaActual = null; } return abrir(t.getAttribute("data-id")); }
+  if (t.hasAttribute("data-id")) {
+    if (enTres() && !t.closest("#v-repositorio") && !t.closest("#ficha")) { location.hash = "repositorio"; vista("repositorio"); pilaFichas = []; fichaActual = null; }
+    else if (enTres() && t.closest("#lista")) { pilaFichas = []; fichaActual = null; }
+    return abrir(t.getAttribute("data-id"));
+  }
   if (t.hasAttribute("data-edicion")) { edicionSel = t.getAttribute("data-edicion"); location.hash = "repositorio"; vista("repositorio"); filtrar(); return $(".titulo-seccion").scrollIntoView({block: "start"}); }
   if (t.hasAttribute("data-ir")) { var v = t.getAttribute("data-ir"); location.hash = v; return vista(v); }
   if (t.hasAttribute("data-quitar")) { edicionSel = null; return filtrar(); }
@@ -1151,7 +1429,7 @@ document.addEventListener("keydown", function(e){
   }
   if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("doc")) { e.preventDefault(); if (enTres()) { pilaFichas = []; fichaActual = null; } abrir(e.target.getAttribute("data-id")); }
   if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && e.target.classList && e.target.classList.contains("handle")) { e.preventDefault(); moverDivisor(e.target, e.key === "ArrowRight" ? 24 : -24); guardarAnchos(); }
-  if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("barra")) { e.preventDefault(); e.target.click(); }
+  if ((e.key === "Enter" || e.key === " ") && e.target.classList && (e.target.classList.contains("barra") || e.target.classList.contains("bol-item"))) { e.preventDefault(); e.target.click(); }
 });
 function pintarModo(){ [].forEach.call(document.querySelectorAll("[data-modo]"), function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-modo") === modoLista ? "true" : "false"); }); }
 pintarModo();
@@ -1177,6 +1455,23 @@ $("#copiar").onclick = function(){
   }
   (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function(){ fin("Tabla copiada"); }, function(){ fin("No se pudo exportar"); });
 };
+$("#bol-q").addEventListener("input", ediciones);
+$("#bol-sel").addEventListener("change", function(){ if (this.value) elegirBol(this.value); });
+prepararPlazos();
+$("#c-tramite").addEventListener("change", function(){ elegirTramite(this.value === "" ? -1 : +this.value); });
+["#c-fecha", "#c-n", "#c-unidad", "#c-carta", "#c-prorroga"].forEach(function(id){ $(id).addEventListener("input", calcular); $(id).addEventListener("change", calcular); });
+$("#c-extra").value = (load("cgr-inhabiles") || []).join("\n");
+$("#c-extra").addEventListener("input", function(){ store("cgr-inhabiles", this.value.split(/[\s,;]+/).filter(function(t){ return /^\d{4}-\d{2}-\d{2}$/.test(t); })); calcular(); });
+$("#p-q").addEventListener("input", function(){
+  var ws = norm(this.value.trim()).split(/\s+/).filter(Boolean), alguno = false;
+  [].forEach.call(document.querySelectorAll("#v-plazos .tabla-plazos"), function(tb){
+    var vis = 0, cap = norm(tb.caption ? tb.caption.textContent : "");
+    [].forEach.call(tb.querySelectorAll("tbody tr"), function(tr){ var tx = cap + " " + norm(tr.textContent), ok = ws.every(function(w){ return tx.indexOf(w) >= 0; }); tr.hidden = !ok; if (ok) vis++; });
+    tb.closest(".panel").hidden = !vis; if (vis) alguno = true;
+  });
+  $("#p-vacio").hidden = alguno;
+});
+calcular();
 $("#b-todos").onclick = function(){ soloFav = false; pintarFav(); filtrar(); };
 $("#b-fav").onclick = function(){ soloFav = true; pintarFav(); filtrar(); };
 $("#b-resumen").onclick = function(){ verResumen(visorModo !== "resumen"); };
