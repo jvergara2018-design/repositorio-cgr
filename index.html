@@ -406,11 +406,29 @@ main.contenedor{padding-top:24px;padding-bottom:60px}
 .calc-ayuda p,.calc-ayuda ul{margin:6px 0}
 .calc-ayuda ul{padding-left:18px}
 .calc-ayuda .lnk{background:none;border:0;padding:0;color:var(--azul);text-decoration:underline;cursor:pointer;font:inherit}
-.p-buscar{margin-bottom:12px}
-.p-buscar label{display:block;font-size:.8rem;font-weight:600;color:var(--gris);margin-bottom:4px}
-.tabla-plazos td.calc-td{width:1%;white-space:nowrap;text-align:right}
+.p-barra{display:grid;grid-template-columns:minmax(260px,1fr) auto;gap:12px 20px;align-items:end;padding:14px 18px;margin-bottom:12px}
+.p-buscar{margin:0}
+.p-buscar label,.p-secc-l{display:block;font-size:.8rem;font-weight:600;color:var(--gris);margin-bottom:4px}
+.p-chips{display:flex;flex-wrap:wrap;gap:6px}
+.p-chips button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--borde);background:var(--blanco);border-radius:999px;padding:0 14px;min-height:44px;font-size:.9rem;font-weight:600;color:var(--navy);cursor:pointer;white-space:nowrap}
+.p-chips button:hover{background:#F5F8FD}
+.p-chips button .c{font-size:.78rem;font-weight:700;color:#687991;background:#EEF2F7;border-radius:999px;padding:1px 7px}
+.p-chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.p-chips button[aria-pressed=true] .c{background:rgba(255,255,255,.18);color:#fff}
+.p-nota{grid-column:1/-1;margin:0;font-size:.88rem;color:var(--gris)}
+.p-nota strong{color:var(--navy)}
+.tabla-plazos{table-layout:fixed}
+.tabla-plazos caption .p-cnt{margin-left:10px;font-size:.8rem;font-weight:600;color:#687991}
+.tabla-plazos thead th:nth-child(1){width:34%}
+.tabla-plazos thead th:nth-child(2){width:150px}
+.tabla-plazos thead th:nth-child(4){width:120px}
+.tabla-plazos th[scope=row]{font-weight:600;color:var(--texto)}
+.tabla-plazos tbody tr:hover > *{background:#F7F9FC}
+.tabla-plazos .pz{display:inline-block;background:var(--azul-claro);color:var(--navy);border-radius:6px;padding:2px 10px;font-weight:700;white-space:nowrap}
+.tabla-plazos .pz.sin{background:none;color:#8A96A6;padding:2px 0}
+.tabla-plazos td.calc-td{white-space:nowrap;text-align:right;padding-top:6px;padding-bottom:6px}
 .tabla-plazos .mini{min-height:36px;padding:4px 12px;font-size:.84rem}
-.tabla-plazos tr.elegido > *{background:#E0ECFC}
+.tabla-plazos tr.elegido > *,.tabla-plazos tr.elegido:hover > *{background:#E0ECFC}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (min-width:1000px){
   .bol-grid{display:flex;gap:10px;height:calc(100vh - 200px);min-height:480px}
@@ -514,10 +532,17 @@ footer{color:var(--gris);font-size:.85rem;border-top:1px solid var(--borde);padd
   .tabla-plazos,.tabla-plazos tbody{display:block}
   .tabla-plazos caption{display:block;padding:14px 14px 6px}
   .tabla-plazos thead{display:none}
-  .tabla-plazos tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;padding:10px 14px;border-top:1px solid var(--borde)}
-  .tabla-plazos th,.tabla-plazos td{display:block;padding:0;border:0}
-  .tabla-plazos td.plazo{text-align:right}
-  .tabla-plazos td.norma{grid-column:1/-1;margin-top:3px}
+  .tabla-plazos tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t p" "n c";column-gap:12px;align-items:start;padding:12px 14px;border-top:1px solid var(--borde)}
+  .tabla-plazos th,.tabla-plazos td{display:block;padding:0;border:0;min-width:0;overflow-wrap:anywhere}
+  .tabla-plazos th[scope=row]{grid-area:t;font-size:1rem;line-height:1.35}
+  .tabla-plazos td.plazo{grid-area:p;text-align:right}
+  .tabla-plazos td.norma{grid-area:n;margin-top:4px;font-size:.92rem}
+  .tabla-plazos td.calc-td{grid-area:c;align-self:end;padding:0}
+  .tabla-plazos td.calc-td:empty{display:none}
+  .tabla-plazos tbody tr:hover > *{background:none}
+  .p-barra{grid-template-columns:minmax(0,1fr);padding:12px 14px}
+  .p-chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -14px;padding:0 14px}
+  .p-chips::-webkit-scrollbar{display:none}
 }
 </style>
 </head>
@@ -601,7 +626,11 @@ footer{color:var(--gris);font-size:.85rem;border-top:1px solid var(--borde);padd
 
   <section id="v-plazos" class="plazos" role="tabpanel" aria-labelledby="tab-plazos" hidden>
     <div class="plazos-tablas">
-    <div class="p-buscar"><label for="p-q">Buscar trámite</label><input id="p-q" type="search" placeholder="Descargos, prueba, reclamo, prescripción…" autocomplete="off"></div>
+    <div class="panel p-barra">
+      <div class="p-buscar"><label for="p-q">Buscar trámite</label><input id="p-q" type="search" placeholder="Descargos, prueba, reclamo, prescripción…" autocomplete="off"></div>
+      <div class="p-secc"><span class="p-secc-l" id="p-secc-l">Procedimiento</span><div class="p-chips" id="p-chips" role="group" aria-labelledby="p-secc-l"></div></div>
+      <p class="p-nota"><strong>Días hábiles</strong> en todos los plazos del Título V (art. 145), salvo que se indique otra cosa.</p>
+    </div>
     <div class="panel"><table class="tabla-plazos"><caption>Investigación sumaria</caption>
       <thead><tr><th>Trámite</th><th>Plazo</th><th>Norma</th></tr></thead><tbody>
       <tr><th scope="row">Notificar al denunciante si se desestima su denuncia (art. 84 l y m)</th><td class="plazo">5 días</td><td class="norma">Art. 126, resolución fundada; puede reclamar por el art. 160</td></tr>
@@ -638,7 +667,7 @@ footer{color:var(--gris);font-size:.85rem;border-top:1px solid var(--borde);padd
       <tr><th scope="row">Secreto del sumario</th><td class="plazo">Hasta los cargos</td><td class="norma">Art. 137; luego solo para el inculpado y su abogado, y publicidad al afinarse</td></tr>
       <tr><th scope="row">Prescripción de la acción</th><td class="plazo">4 años</td><td class="norma">Arts. 158 y 159; se suspende con los cargos y vuelve a correr si el proceso se paraliza más de 2 años</td></tr>
     </tbody></table></div>
-    <p class="nota-pie">Todos los plazos del Título V son de días hábiles (art. 145). En municipios (Ley 18.883) rigen los arts. 124, 133, 135 a 139, 143 y 154 a 156.</p>
+    <p class="nota-pie">En municipios (Ley 18.883) rigen los arts. 124, 133, 135 a 139, 143 y 154 a 156.</p>
     <p class="nota-pie" id="p-vacio" hidden>Ningún trámite coincide con la búsqueda.</p>
     </div>
   </section>
@@ -1037,9 +1066,9 @@ function sumarMeses(d, n){ var y = d.getUTCFullYear(), m = d.getUTCMonth() + n, 
 function habilesEntre(a, b){ var c = 0, d = a; while (d < b) { d = masDias(d, 1); if (esHabil(d)) c++; } return c; }
 var TRAMITES = [], ultimoCalc = null;
 function prepararPlazos(){
-  var opts = '<option value="">Plazo personalizado</option>', grupoAct = null;
+  var opts = '<option value="">Plazo personalizado</option>', grupoAct = null, chips = "";
   [].forEach.call(document.querySelectorAll("#v-plazos .tabla-plazos"), function(tb){
-    var grupo = tb.caption ? tb.caption.textContent : "";
+    var grupo = tb.caption ? tb.caption.textContent.trim() : "";
     tb.querySelector("thead tr").insertAdjacentHTML("beforeend", '<th><span class="sr">Calcular</span></th>');
     [].forEach.call(tb.querySelectorAll("tbody tr"), function(tr){
       var nombre = tr.querySelector("th").textContent, pz = tr.querySelector(".plazo").textContent.trim(), norma = tr.querySelector(".norma").textContent;
@@ -1052,8 +1081,13 @@ function prepararPlazos(){
         td = '<button type="button" class="boton-sec mini" data-calc="' + i + '" aria-label="Calcular el plazo de ' + esc(nombre) + '">Calcular</button>';
       }
       tr.insertAdjacentHTML("beforeend", '<td class="calc-td">' + td + '</td>');
+      tr.querySelector(".plazo").innerHTML = '<span class="pz' + (/^[—-]$/.test(pz) ? " sin" : "") + '">' + esc(pz) + '</span>';
     });
+    var nf = tb.querySelectorAll("tbody tr").length;
+    if (tb.caption) tb.caption.insertAdjacentHTML("beforeend", '<span class="p-cnt">' + nf + (nf === 1 ? " trámite" : " trámites") + '</span>');
+    chips += '<button type="button" data-secc="' + esc(grupo) + '" aria-pressed="false">' + esc(grupo) + '<span class="c">' + nf + '</span></button>';
   });
+  $("#p-chips").innerHTML = '<button type="button" data-secc="" aria-pressed="true">Todos</button>' + chips;
   $("#c-tramite").innerHTML = opts + (grupoAct === null ? "" : "</optgroup>");
   $("#c-fecha").value = hoyIso();
 }
@@ -1480,14 +1514,23 @@ $("#c-tramite").addEventListener("change", function(){ elegirTramite(this.value 
 ["#c-fecha", "#c-n", "#c-unidad", "#c-carta", "#c-prorroga"].forEach(function(id){ $(id).addEventListener("input", calcular); $(id).addEventListener("change", calcular); });
 $("#c-extra").value = (load("cgr-inhabiles") || []).join("\n");
 $("#c-extra").addEventListener("input", function(){ store("cgr-inhabiles", this.value.split(/[\s,;]+/).filter(function(t){ return /^\d{4}-\d{2}-\d{2}$/.test(t); })); calcular(); });
-$("#p-q").addEventListener("input", function(){
-  var ws = norm(this.value.trim()).split(/\s+/).filter(Boolean), alguno = false;
+var pSecc = "";
+function filtrarPlazos(){
+  var ws = norm($("#p-q").value.trim()).split(/\s+/).filter(Boolean), alguno = false;
   [].forEach.call(document.querySelectorAll("#v-plazos .tabla-plazos"), function(tb){
-    var vis = 0, cap = norm(tb.caption ? tb.caption.textContent : "");
+    var vis = 0, nom = tb.caption ? tb.caption.firstChild.textContent.trim() : "", cap = norm(nom);
+    if (pSecc && nom !== pSecc) { tb.closest(".panel").hidden = true; return; }
     [].forEach.call(tb.querySelectorAll("tbody tr"), function(tr){ var tx = cap + " " + norm(tr.textContent), ok = ws.every(function(w){ return tx.indexOf(w) >= 0; }); tr.hidden = !ok; if (ok) vis++; });
     tb.closest(".panel").hidden = !vis; if (vis) alguno = true;
   });
   $("#p-vacio").hidden = alguno;
+}
+$("#p-q").addEventListener("input", filtrarPlazos);
+$("#p-chips").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-secc]"); if (!b) return;
+  pSecc = b.getAttribute("data-secc");
+  [].forEach.call(this.querySelectorAll("button"), function(x){ x.setAttribute("aria-pressed", x === b); });
+  filtrarPlazos();
 });
 calcular();
 $("#b-todos").onclick = function(){ soloFav = false; pintarFav(); filtrar(); };
