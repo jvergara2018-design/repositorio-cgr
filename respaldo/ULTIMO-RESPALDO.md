@@ -1,7 +1,7 @@
 # Último respaldo
 
-- Fecha (UTC): 2026-12-20 16:09
-- Dictámenes y documentos: 294
-- Boletines: 22
+- Fecha (UTC): 2026-12-27 17:23
+- Dictámenes y documentos: 325
+- Boletines: 25
 
 Para restaurar, cargar estos JSON en las tablas public.dictamenes y public.boletines de Supabase.
